@@ -1,4 +1,3 @@
-
 /* ================================
    TOP HEADER
 ================================ */
@@ -11,6 +10,42 @@
 
   padding: 0 0 18px;
   border-bottom: 1px solid #e5ebf2;
+}
+
+/* ================================
+   LOGO DI HEADER
+================================ */
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-logo {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 4px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(23, 59, 104, 0.15);
+}
+
+.header-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
 }
 
 /* ================================
@@ -49,7 +84,7 @@
   color: #718096;
   font-size: 11px;
   white-space: nowrap;
-}
+} 
 
 /* ================================
    ONLINE INDICATOR
@@ -74,5 +109,83 @@
 
   .header-right {
     display: none;
+  }
+}
+
+/* ===== HEADER ===== */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0;
+  padding: 4px 4px 6px;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  text-align: left;
+}
+
+.app-header-teks {
+  min-width: 0;
+}
+
+/* Baris sapaan: "Selamat Datang di" + "PORTAL INFORMASI" */
+.app-header-sapaan {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 4px;
+}
+
+.app-header-selamat {
+  color: #6b7b92;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.app-header-portal {
+  color: #3974bd;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* Judul */
+.app-header-judul {
+  margin: 0;
+  color: #1d3557;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Status kanan */
+.app-header-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  color: #6b7b92;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.app-header-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2f9e6e;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 700px) {
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .app-header-judul {
+    font-size: 18px;
   }
 }

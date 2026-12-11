@@ -1,12 +1,16 @@
 import React, { useState } from "react";
 import Dashboard from "./Dashboard.jsx";
+import Tambahdata from "./Tambahdata.jsx";
 import DataPelayanan from "./components/DataPelayanan.jsx";
+import Laporan from "./components/Laporan.jsx";
+
+// Login admin dinonaktifkan sementara.
+// Untuk mengaktifkan lagi, pakai versi App.jsx yang memuat <Login />.
 
 export default function App() {
   const [page, setPage] = useState("dashboard");
   const [jenis, setJenis] = useState("Semua");
 
-  // menyimpan halaman DAN jenis layanan yang diklik di sidebar
   function navigate(halaman, jenisBaru = "Semua") {
     setPage(halaman);
     setJenis(jenisBaru);
@@ -14,6 +18,14 @@ export default function App() {
 
   if (page === "layanan") {
     return <DataPelayanan onNavigate={navigate} jenis={jenis} />;
+  }
+
+  if (page === "laporan") {
+    return <Laporan onNavigate={navigate} />;
+  }
+
+  if (page === "tambah") {
+    return <Tambahdata onNavigate={navigate} />;
   }
 
   return <Dashboard onNavigate={navigate} />;

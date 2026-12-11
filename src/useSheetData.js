@@ -18,6 +18,7 @@ const KOLOM = {
   nama: ["nama_pemohon"],
   instansi: ["instansi_1"],
   instansi2: ["instansi_2"],
+  jenisInstansi: ["jenis_instansi"],
   jenis: ["jenis_pelayanan"],
   status: ["status"],
   // Permintaan Data
@@ -70,16 +71,26 @@ export default function useSheetData(intervalMs = 60000) {
         if (!res.ok) throw new Error("Gagal mengambil data sheet");
         const teks = await res.text();
 
+        // simpan nama kolom asli supaya bisa ditampilkan di detail pemohon
+        const namaAsli = {};
         const hasil = Papa.parse(teks, {
           header: true,
           skipEmptyLines: true,
-          transformHeader: norm,
+          transformHeader: (h) => {
+            const k = norm(h);
+            namaAsli[k] = String(h).trim();
+            return k;
+          },
         });
 
         const rapi = hasil.data
           .map((row) => {
             const v = (key) => ambilNilai(row, KOLOM[key]);
             return {
+              // semua kolom yang terisi: [[nama kolom, isi], ...]
+              detail: Object.entries(row)
+                .filter(([k, val]) => k && val != null && String(val).trim() !== "")
+                .map(([k, val]) => [namaAsli[k] || k, String(val).trim()]),
               no: v("no"),
               idInternal: v("idInternal"),
               tanggal: rapikanTanggal(v("tanggal")),
@@ -87,6 +98,7 @@ export default function useSheetData(intervalMs = 60000) {
               nama: v("nama"),
               instansi: v("instansi"),
               instansi2: v("instansi2"),
+              jenisInstansi: v("jenisInstansi"),
               jenis: v("jenis"),
               status: normalisasiStatus(v("status")),
               // Permintaan Data

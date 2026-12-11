@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./Sidebar.css";
-import logoBKAT from "../logo.png";
 import { JENIS_LAYANAN, cocokJenis } from "../JenisLayanan.js";
+import logo from "../logo.png";
 
 export default function Sidebar({
   activePage,
@@ -18,10 +18,7 @@ export default function Sidebar({
     <aside className="sidebar">
       {/* BRAND / LOGO */}
       <div className="brand">
-        <div className="brand-logo">
-          <img src={logoBKAT} alt="Logo BKAT" />
-        </div>
-
+        <img src={logo} alt="Logo BKAT" className="brand-logo" />
         <div className="brand-info">
           <strong>BKAT</strong>
           <small>Balai Konservasi Air Tanah</small>
@@ -43,6 +40,19 @@ export default function Sidebar({
         >
           <span className="nav-icon">▦</span>
           <span>Dashboard</span>
+        </a>
+
+        {/* TAMBAH DATA */}
+        <a
+          href="#tambah"
+          className={`nav-item ${activePage === "tambah" ? "active" : ""}`}
+          onClick={(e) => {
+            e.preventDefault();
+            pergi("tambah");
+          }}
+        >
+          <span className="nav-icon">＋</span>
+          <span>Tambah Data</span>
         </a>
 
         {/* DATA PELAYANAN + SUBMENU */}
@@ -92,7 +102,7 @@ export default function Sidebar({
           }}
         >
           <span className="nav-icon">▥</span>
-          <span>Laporan &amp; Unduhan</span>
+          <span>Arsiv Dokumen</span>
         </a>
       </nav>
 

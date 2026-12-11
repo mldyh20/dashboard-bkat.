@@ -1,32 +1,22 @@
-
 import React from "react";
 import "./Header.css";
 
-// ==========================================
-// KOMPONEN HEADER
-// ==========================================
-
 export default function Header() {
   return (
-    <header className="top-header">
-      {/* INFORMASI PORTAL */}
-      <div className="header-brand">
-        <span className="header-kicker">
-          PORTAL INFORMASI
-        </span>
-
-        <strong>
+    <header className="app-header">
+      <div className="app-header-teks">
+        <p className="app-header-sapaan">
+          <span className="app-header-selamat">Selamat Datang di</span>
+          <span className="app-header-portal">PORTAL INFORMASI</span>
+        </p>
+        <p className="app-header-judul">
           Pelayanan Data dan Informasi Air Tanah
-        </strong>
+        </p>
       </div>
 
-      {/* STATUS DASHBOARD */}
-      <div className="header-right">
-        <span className="online-dot"></span>
-
-        <span>
-          Dashboard Publik
-        </span>
+      <div className="app-header-status">
+        <span className="app-header-dot" />
+        Dashboard Publik
       </div>
     </header>
   );

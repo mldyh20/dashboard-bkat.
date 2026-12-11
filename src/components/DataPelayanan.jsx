@@ -3,6 +3,8 @@ import React, { useMemo, useState } from "react";
 import Sidebar from "./Sidebar.jsx";
 import Header from "./Header.jsx";
 import DataTable from "./DataTable.jsx";
+import DetailPemohon from "../DetailPemohon.jsx";
+import { fieldUntuk } from "../FieldDetail.js";
 import { JENIS_LAYANAN, cocokJenis } from "../JenisLayanan.js";
 import useSheetData from "../useSheetData.js";
 
@@ -13,6 +15,7 @@ export default function DataPelayanan({ onNavigate, jenis = "Semua" }) {
 
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("Semua");
+  const [dipilih, setDipilih] = useState(null); // pemohon yang namanya diklik
 
   // Data sesuai menu jenis layanan yang diklik di sidebar
   const dataJenis = useMemo(
@@ -114,8 +117,16 @@ export default function DataPelayanan({ onNavigate, jenis = "Semua" }) {
             </select>
           </div>
 
-          <DataTable data={filtered} />
+          <DataTable data={filtered} onPilih={setDipilih} />
         </section>
+
+        {dipilih && (
+          <DetailPemohon
+            data={dipilih}
+            fields={fieldUntuk(dipilih.jenis)}
+            onClose={() => setDipilih(null)}
+          />
+        )}
 
         <footer>
           Data Pelayanan · Sistem Informasi Pelayanan Air Tanah · BKAT

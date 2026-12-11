@@ -8,13 +8,23 @@ import useSheetData from "./useSheetData.js";
 
 import "./Dashboard.css";
 
-const BATAS_INSTANSI = 10;
+const BATAS_INSTANSI = 5; // tampilkan 5 instansi terbanyak
+
+const OPSI_JENIS_INSTANSI = [
+  "Akademisi",
+  "Kementerian/Lembaga",
+  "Swasta",
+  "Pemerintahan Daerah",
+  "Organisasi Keprofesian",
+];
 
 export default function Dashboard({ onNavigate }) {
   const { data, loading, error } = useSheetData();
 
   const [cariInstansi, setCariInstansi] = useState("");
   const [semuaInstansi, setSemuaInstansi] = useState(false);
+  const [jenisInstansi, setJenisInstansi] = useState("Semua");
+  const [kolomInstansi, setKolomInstansi] = useState("gabungan"); // "gabungan" = Instansi 1 & 2, "instansi" = hanya Instansi 1, "instansi2" = hanya Instansi 2
 
   // STATISTIK
   const total = data.length;
@@ -30,19 +40,45 @@ export default function Dashboard({ onNavigate }) {
   const rekapInstansi = useMemo(() => {
     const peta = new Map();
 
-    data.forEach((item) => {
-      const nama = (item.instansi || "").trim() || "Tidak diisi";
-      const kunci = nama.toLowerCase();
-      const lama = peta.get(kunci);
+    // filter dropdown jenis instansi (Akademisi, Swasta, dst.)
+    const dataFilter =
+      jenisInstansi === "Semua"
+        ? data
+        : data.filter(
+            (d) =>
+              (d.jenisInstansi || "").trim().toLowerCase() ===
+              jenisInstansi.toLowerCase()
+          );
 
-      peta.set(kunci, {
-        nama: lama ? lama.nama : nama,
-        jumlah: (lama ? lama.jumlah : 0) + 1,
+    dataFilter.forEach((item) => {
+      const i1 = (item.instansi || "").trim();
+      const i2 = (item.instansi2 || "").trim();
+
+      // daftar nama instansi yang dihitung untuk baris ini
+      let daftar;
+      if (kolomInstansi === "instansi") daftar = [i1 || "Tidak diisi"];
+      else if (kolomInstansi === "instansi2") daftar = i2 ? [i2] : [];
+      else daftar = [i1, i2].filter(Boolean); // gabungan Instansi 1 & 2
+
+      if (kolomInstansi === "gabungan" && daftar.length === 0) daftar = ["Tidak diisi"];
+
+      // kalau Instansi 1 dan 2 sama di satu baris, hitung sekali saja
+      const sudah = new Set();
+      daftar.forEach((nama) => {
+        const kunci = nama.toLowerCase();
+        if (sudah.has(kunci)) return;
+        sudah.add(kunci);
+
+        const lama = peta.get(kunci);
+        peta.set(kunci, {
+          nama: lama ? lama.nama : nama,
+          jumlah: (lama ? lama.jumlah : 0) + 1,
+        });
       });
     });
 
     return [...peta.values()].sort((a, b) => b.jumlah - a.jumlah);
-  }, [data]);
+  }, [data, jenisInstansi, kolomInstansi]);
 
   // REKAP PER KELOMPOK (Akademisi, Swasta, dst.)
   const rekapKelompok = useMemo(() => {
@@ -64,7 +100,7 @@ export default function Dashboard({ onNavigate }) {
     item.nama.toLowerCase().includes(cariInstansi.toLowerCase())
   );
 
-  // Saat mencari, tampilkan semua hasil pencarian
+  // Default: 5 terbanyak. Saat mencari / klik "Tampilkan semua", tampilkan semuanya
   const instansiTampil =
     semuaInstansi || cariInstansi
       ? instansiDicari
@@ -84,10 +120,6 @@ export default function Dashboard({ onNavigate }) {
             <p className="muted">
               Pantau rekapitulasi layanan dan informasi secara terpusat.
             </p>
-          </div>
-
-          <div className="period">
-            Periode: <strong>Seluruh Data</strong>
           </div>
         </section>
 
@@ -137,18 +169,46 @@ export default function Dashboard({ onNavigate }) {
               </p>
             </div>
 
-            <input
-              type="text"
-              className="instansi-cari"
-              value={cariInstansi}
-              onChange={(e) => setCariInstansi(e.target.value)}
-              placeholder="Cari instansi..."
-            />
+            <div className="instansi-filter">
+              <select
+                className="instansi-select"
+                value={kolomInstansi}
+                onChange={(e) => setKolomInstansi(e.target.value)}
+              >
+                <option value="gabungan">Instansi 1 &amp; 2</option>
+                <option value="instansi">Hanya Instansi 1</option>
+                <option value="instansi2">Hanya Instansi 2</option>
+              </select>
+
+              <select
+                className="instansi-select"
+                value={jenisInstansi}
+                onChange={(e) => setJenisInstansi(e.target.value)}
+              >
+                <option value="Semua">Semua Jenis Instansi</option>
+                {OPSI_JENIS_INSTANSI.map((o) => (
+                  <option key={o} value={o}>
+                    {o}
+                  </option>
+                ))}
+              </select>
+
+              <input
+                type="text"
+                className="instansi-cari"
+                value={cariInstansi}
+                onChange={(e) => setCariInstansi(e.target.value)}
+                placeholder="Cari instansi..."
+              />
+            </div>
           </div>
 
-          {/* Ringkasan per kelompok instansi */}
-          <div className="kelompok-grid">
-            {rekapKelompok.map((k) => (
+          {/* Ringkasan kelompok instansi: hanya yang permintaannya terbanyak */}
+          <div
+            className="kelompok-grid"
+            style={{ gridTemplateColumns: "minmax(130px, 260px)" }}
+          >
+            {rekapKelompok.slice(0, 1).map((k) => (
               <div className="kelompok-card" key={k.nama}>
                 <span>{k.nama}</span>
                 <strong>{k.jumlah}</strong>

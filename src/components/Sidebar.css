@@ -1,279 +1,402 @@
-
-/* ================================
-   SIDEBAR
-================================ */
-
+/* ===== SIDEBAR ===== */
 .sidebar {
-  display: flex;
-  flex-direction: column;
-
   position: fixed;
   inset: 0 auto 0 0;
   z-index: 5;
-
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
   width: 250px;
-  padding: 25px 17px;
-
+  padding: 24px 14px 18px;
+  overflow-y: auto;
   background: #173b68;
   color: #ffffff;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  text-align: left;
 }
 
-/* ================================
-   BRAND / LOGO
-================================ */
-
-.brand {
+/* ===== BRAND ===== */
+.sidebar .brand {
   display: flex;
-  align-items: center;
-  gap: 11px;
-
-  padding: 4px 8px 32px;
+  padding: 0 12px 28px;
 }
 
-/* Brand Mark */
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-
-  width: 39px;
-  height: 39px;
-
-  border-radius: 10px;
-  background: #ffffff;
-  color: #1c5794;
-
-  font-size: 14px;
-  font-weight: 800;
-}
-
-/* Brand Name */
-
-.brand strong {
-  display: block;
-
-  font-size: 17px;
-  letter-spacing: 1px;
-}
-
-.brand small {
-  display: block;
-
-  margin-top: 3px;
-
-  color: #c2d2e6;
-  font-size: 9px;
-}
-
-/* ================================
-   NAVIGATION LABEL
-================================ */
-
-.nav-label {
-  padding: 0 10px 12px;
-
-  color: #9eb5d1;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-
-/* ================================
-   SIDEBAR NAVIGATION
-================================ */
-
-.sidebar nav {
-  display: grid;
-  gap: 7px;
-}
-
-/* Navigation Item */
-
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  padding: 12px 13px;
-
-  border-radius: 8px;
-
-  color: #d8e4f2;
-  font-size: 12px;
-  text-decoration: none;
-}
-
-/* Navigation Icon */
-
-.nav-item span {
-  width: 18px;
-
-  text-align: center;
-  font-size: 16px;
-}
-
-/* Active Navigation */
-
-.nav-item.active {
-  background: #2b5e95;
-  color: #ffffff;
-
-  box-shadow: inset 3px 0 #8fc2f4;
-}
-
-/* ================================
-   SIDEBAR BOTTOM
-================================ */
-
-.sidebar-bottom {
-  margin-top: auto;
-  padding: 18px 8px 3px;
-
-  border-top: 1px solid #36577d;
-
-  color: #a9bfd8;
-  font-size: 10px;
-  line-height: 1.8;
-}
-
-.sidebar-bottom strong {
-  color: #ffffff;
-  font-weight: 600;
-}
-
-/* ================================
-   RESPONSIVE DESIGN
-================================ */
-
-@media (max-width: 700px) {
-  .sidebar {
-    position: relative;
-
-    width: 100%;
-    height: auto;
-
-    padding: 12px 15px;
-  }
-
-  /* Brand */
-
-  .brand {
-    padding: 0 5px 12px;
-  }
-
-  /* Hide Additional Elements */
-
-  .sidebar .nav-label,
-  .sidebar-bottom {
-    display: none;
-  }
-
-  /* Horizontal Navigation */
-
-  .sidebar nav {
-    display: flex;
-    overflow-x: auto;
-  }
-
-  .nav-item {
-    padding: 9px 11px;
-    white-space: nowrap;
-  }
-}
-
-
-/* LOGO BKAT */
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 20px 18px;
-}
-
-.brand-logo {
-  width: 52px;
-  height: 52px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #ffffff;
-  border-radius: 10px;
-  padding: 5px;
-}
-
-.brand-logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.brand-info {
+.sidebar .brand-info {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.brand-info strong {
-  font-size: 17px;
+.sidebar .brand-info strong {
+  font-size: 18px;
   font-weight: 700;
+  letter-spacing: 1px;
 }
 
-.brand-info small {
-  font-size: 10px;
+.sidebar .brand-info small {
+  color: #c2d2e6;
+  font-size: 11px;
   line-height: 1.4;
 }
 
-.brand-logo {
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
+/* ===== LABEL ===== */
+.sidebar .nav-label {
+  padding: 0 12px 10px;
+  color: #9eb5d1;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+/* ===== MENU ===== */
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar .nav-item {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  color: #d8e4f2;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
 }
 
-.brand-logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+/* Reset style span dari file CSS lain agar teks tidak turun baris */
+.sidebar .nav-item > span {
+  display: block;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  white-space: nowrap;
 }
 
-.nav-arrow {
+.sidebar .nav-item > span.nav-icon {
+  flex: 0 0 18px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.sidebar .nav-item > span.nav-arrow {
   margin-left: auto;
-  font-size: 12px;
+  font-size: 11px;
   transition: transform 0.2s;
 }
 
-.nav-arrow.buka {
+.sidebar .nav-item > span.nav-arrow.buka {
   transform: rotate(180deg);
 }
 
-.submenu {
+.sidebar .nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar .nav-item.active {
+  background: #2b5e95;
+  color: #ffffff;
+  box-shadow: inset 3px 0 #8fc2f4;
+}
+
+/* ===== SUBMENU ===== */
+.sidebar .submenu {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin: 2px 0 6px 22px;
+  margin: 0 0 4px 21px;
   padding-left: 12px;
   border-left: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-.submenu-item {
-  display: block;
-  padding: 8px 10px;
+.sidebar .submenu-item {
+  padding: 7px 10px;
   border-radius: 7px;
   color: #b8c8e0;
   font-size: 12px;
+  line-height: 1.4;
   text-decoration: none;
 }
 
-.submenu-item:hover {
+.sidebar .submenu-item:hover {
   background: rgba(255, 255, 255, 0.08);
-  color: white;
+  color: #ffffff;
 }
 
-.submenu-item.active {
+.sidebar .submenu-item.active {
   background: rgba(255, 255, 255, 0.14);
-  color: white;
+  color: #ffffff;
   font-weight: 600;
+}
+
+/* ===== FOOTER ===== */
+.sidebar .sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: auto;
+  padding: 16px 12px 0;
+  border-top: 1px solid #36577d;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.sidebar .sidebar-bottom span {
+  color: #a9bfd8;
+}
+
+.sidebar .sidebar-bottom strong {
+  font-weight: 600;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 700px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    padding: 12px;
+  }
+
+  .sidebar .brand {
+    padding: 0 8px 10px;
+  }
+
+  .sidebar .nav-label,
+  .sidebar .sidebar-bottom {
+    display: none;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .sidebar .nav-item {
+    flex-shrink: 0;
+  }
+
+  .sidebar .submenu {
+    flex-direction: row;
+    flex-shrink: 0;
+    align-items: center;
+    margin: 0;
+    white-space: nowrap;
+  }
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 250px;
+  padding: 24px 14px 18px;
+  overflow-y: auto;
+  background: #173b68;
+  color: #ffffff;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  text-align: left;
+}
+
+/* ===== BRAND ===== */
+.sidebar .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px 28px;
+}
+
+.sidebar .brand-logo {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 4px;
+  box-sizing: border-box;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 10px;
+}
+
+.sidebar .brand-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sidebar .brand-info strong {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+.sidebar .brand-info small {
+  color: #c2d2e6;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+/* ===== LABEL ===== */
+.sidebar .nav-label {
+  padding: 0 12px 10px;
+  color: #9eb5d1;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+/* ===== MENU ===== */
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar .nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  color: #d8e4f2;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+/* Reset style span dari file CSS lain agar teks tidak turun baris */
+.sidebar .nav-item > span {
+  display: block;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  white-space: nowrap;
+}
+
+.sidebar .nav-item > span.nav-icon {
+  flex: 0 0 18px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.sidebar .nav-item > span.nav-arrow {
+  margin-left: auto;
+  font-size: 11px;
+  transition: transform 0.2s;
+}
+
+.sidebar .nav-item > span.nav-arrow.buka {
+  transform: rotate(180deg);
+}
+
+.sidebar .nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar .nav-item.active {
+  background: #2b5e95;
+  color: #ffffff;
+  box-shadow: inset 3px 0 #8fc2f4;
+}
+
+/* ===== SUBMENU ===== */
+.sidebar .submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 4px 21px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.sidebar .submenu-item {
+  padding: 7px 10px;
+  border-radius: 7px;
+  color: #b8c8e0;
+  font-size: 12px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.sidebar .submenu-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.sidebar .submenu-item.active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ===== FOOTER ===== */
+.sidebar .sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: auto;
+  padding: 16px 12px 0;
+  border-top: 1px solid #36577d;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.sidebar .sidebar-bottom span {
+  color: #a9bfd8;
+}
+
+.sidebar .sidebar-bottom strong {
+  font-weight: 600;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 700px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    padding: 12px;
+  }
+
+  .sidebar .brand {
+    padding: 0 8px 10px;
+  }
+
+  .sidebar .brand-logo {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .sidebar .nav-label,
+  .sidebar .sidebar-bottom {
+    display: none;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .sidebar .nav-item {
+    flex-shrink: 0;
+  }
+
+  .sidebar .submenu {
+    flex-direction: row;
+    flex-shrink: 0;
+    align-items: center;
+    margin: 0;
+    white-space: nowrap;
+  }
 }

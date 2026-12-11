@@ -1,0 +1,91 @@
+.dp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(18, 36, 66, 0.55);
+  backdrop-filter: blur(2px);
+}
+.dp-modal {
+  width: 100%;
+  max-width: 620px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 18px;
+  border-top: 5px solid #1a4d8f;
+  box-shadow: 0 20px 50px rgba(18, 53, 107, 0.3);
+  overflow: hidden;
+}
+.dp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 24px 14px;
+  border-bottom: 1px solid #edf1f6;
+}
+.dp-eyebrow { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #6b7a90; }
+.dp-head h2 { margin: 4px 0 2px; font-size: 21px; color: #12356b; }
+.dp-head p { margin: 0; font-size: 13px; color: #5b6b82; }
+.dp-close {
+  border: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e8edf5;
+  color: #2c3e5c;
+  cursor: pointer;
+}
+.dp-close:hover { background: #d6deeb; }
+.dp-body { padding: 8px 24px 22px; overflow-y: auto; }
+.dp-row {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px dashed #e3e9f2;
+  font-size: 13.5px;
+}
+.dp-row:last-child { border-bottom: 0; }
+.dp-label { font-weight: 600; color: #6b7a90; }
+.dp-isi { color: #1c2a42; white-space: pre-wrap; word-break: break-word; }
+.dp-kosong { padding: 16px 0; color: #6b7a90; }
+
+@media (max-width: 560px) {
+  .dp-row { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* ===== Perapihan font & tata letak ===== */
+.dp-modal {
+  max-width: 580px;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  text-align: left;
+  line-height: 1.5;
+}
+.dp-modal .dp-eyebrow { font-size: 12px; letter-spacing: 0; text-transform: none; }
+.dp-modal .dp-head h2 { font-size: 20px; line-height: 1.3; }
+.dp-modal .dp-close { flex-shrink: 0; }
+.dp-modal .dp-row { grid-template-columns: 160px 1fr; align-items: baseline; padding: 9px 0; font-size: 13px; }
+.dp-modal .dp-label { font-weight: 500; }
+.dp-modal .dp-subjudul { margin: 18px 0 4px; font-size: 14px; font-weight: 700; color: #12356b; }
+.dp-modal .dp-kosong { margin: 0; padding: 8px 0; font-size: 13px; }
+.dp-modal .dp-file {
+  display: inline-block;
+  margin: 0 8px 4px 0;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #1a4d8f;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.dp-modal .dp-file:hover { background: #12356b; }
+
+@media (max-width: 560px) {
+  .dp-modal .dp-row { grid-template-columns: 1fr; gap: 2px; }
+}

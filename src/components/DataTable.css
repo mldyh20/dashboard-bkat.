@@ -91,3 +91,22 @@
   padding: 25px !important;
   text-align: center;
 }
+
+.person-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+.person-link:hover {
+  color: #1a4d8f;
+  text-decoration-color: #1a4d8f;
+}
