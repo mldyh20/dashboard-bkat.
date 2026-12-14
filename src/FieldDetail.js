@@ -1,8 +1,5 @@
 import { cocokJenis } from "./JenisLayanan.js";
 
-// Daftar field yang ditampilkan di popup Kerja Praktik / Magang.
-// "keys" = kemungkinan nama header di Google Sheet (huruf kecil, spasi -> "_").
-// Kalau nama kolom di sheet kamu berbeda, tambahkan saja ke daftar keys.
 export const FIELD_MAGANG = [
   { label: "Tanggal Surat Masuk", keys: ["tanggal_surat_masuk"] },
   { label: "Instansi", keys: ["instansi_1"] },

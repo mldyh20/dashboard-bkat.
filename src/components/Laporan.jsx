@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   FileSpreadsheet,
   FileText,
@@ -10,6 +11,7 @@ import {
   Clock,
   Search,
   RotateCcw,
+  ChevronDown,
 } from "lucide-react";
 
 import * as XLSX from "xlsx";
@@ -18,7 +20,7 @@ import autoTable from "jspdf-autotable";
 
 import Sidebar from "./Sidebar.jsx";
 import Header from "./Header.jsx";
-import useSheetData from "../useSheetData.js";
+import useLocalData from "./TambahData/useLocalData.js";
 
 import "./Laporan.css";
 
@@ -70,8 +72,77 @@ const formatTanggal = (value) => {
   });
 };
 
+// Nama file yang aman, misalnya "Pelayanan_Julia_Julianty_2026-01-05"
+const buatNamaFile = (item) => {
+  const nama = String(getValue(item, "Nama Pemohon") || "Tanpa_Nama")
+    .replace(/[^\p{L}\p{N}]+/gu, "_")
+    .replace(/^_+|_+$/g, "");
+
+  const d = parseTanggal(getValue(item, "Tanggal Surat Masuk"));
+  const tanggal = d
+    ? `_${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
+        d.getDate()
+      ).padStart(2, "0")}`
+    : "";
+
+  return `Pelayanan_${nama}${tanggal}`;
+};
+
+// Satu baris data untuk file Excel
+const buatBarisExport = (item, index) => ({
+  No: index + 1,
+  "Tanggal Surat Masuk": formatTanggal(getValue(item, "Tanggal Surat Masuk")),
+  "Nama Pemohon": getValue(item, "Nama Pemohon"),
+  "Instansi 1": getValue(item, "Instansi 1"),
+  "Instansi 2": getValue(item, "Instansi 2"),
+  "Jenis Instansi": getValue(item, "Jenis Instansi"),
+  "Menghubungi via": getValue(item, "Menghubungi via"),
+  "Keperluan": getValue(item, "Keperluan"),
+  "Jenis Pelayanan": getValue(item, "Jenis Pelayanan"),
+  "Penanggung Jawab": getValue(item, "Penanggung Jawab"),
+  "Status": getValue(item, "Status"),
+  "Tanggal Selesai": formatTanggal(getValue(item, "Tanggal Selesai")),
+});
+
+const simpanExcel = (baris, namaFile) => {
+  const worksheet = XLSX.utils.json_to_sheet(baris);
+  const workbook = XLSX.utils.book_new();
+
+  XLSX.utils.book_append_sheet(workbook, worksheet, "Laporan Pelayanan");
+  XLSX.writeFile(workbook, `${namaFile}.xlsx`);
+};
+
+// Unduh Excel untuk satu permohonan
+const unduhExcelBaris = (item) => {
+  simpanExcel([buatBarisExport(item, 0)], buatNamaFile(item));
+};
+
+// Unduh PDF untuk satu permohonan (format rincian)
+const unduhPDFBaris = (item) => {
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+
+  doc.setFontSize(14);
+  doc.text("RINCIAN PERMOHONAN PELAYANAN", 14, 16);
+  doc.setFontSize(10);
+  doc.text("Data dan Informasi Air Tanah", 14, 23);
+
+  const rincian = Object.entries(buatBarisExport(item, 0))
+    .filter(([kolom]) => kolom !== "No")
+    .map(([kolom, nilai]) => [kolom, nilai || "-"]);
+
+  autoTable(doc, {
+    startY: 30,
+    body: rincian,
+    theme: "grid",
+    styles: { fontSize: 10, cellPadding: 3 },
+    columnStyles: { 0: { cellWidth: 50, fontStyle: "bold" } },
+  });
+
+  doc.save(`${buatNamaFile(item)}.pdf`);
+};
+
 export default function LaporanUnduhan({ onNavigate }) {
-  const { data: dataSheet, loading, error } = useSheetData();
+  const { data: dataSheet, loading, error } = useLocalData();
 
   const [tanggalAwal, setTanggalAwal] = useState("");
   const [tanggalAkhir, setTanggalAkhir] = useState("");
@@ -79,6 +150,60 @@ export default function LaporanUnduhan({ onNavigate }) {
   const [jenisInstansi, setJenisInstansi] = useState("Semua");
   const [status, setStatus] = useState("Semua");
   const [kataKunci, setKataKunci] = useState("");
+
+  // Menu unduh per baris yang sedang terbuka
+  const [menuUnduh, setMenuUnduh] = useState(null);
+
+  // Tutup menu saat klik di luar, tekan Esc, scroll, atau ubah ukuran layar
+  useEffect(() => {
+    if (!menuUnduh) return;
+
+    const tutup = () => setMenuUnduh(null);
+    const klik = (e) => {
+      if (!e.target.closest(".laporan-row-menu, .laporan-row-button")) tutup();
+    };
+    const tombol = (e) => {
+      if (e.key === "Escape") tutup();
+    };
+
+    document.addEventListener("mousedown", klik);
+    document.addEventListener("keydown", tombol);
+    window.addEventListener("scroll", tutup, true);
+    window.addEventListener("resize", tutup);
+
+    return () => {
+      document.removeEventListener("mousedown", klik);
+      document.removeEventListener("keydown", tombol);
+      window.removeEventListener("scroll", tutup, true);
+      window.removeEventListener("resize", tutup);
+    };
+  }, [menuUnduh]);
+
+  const bukaMenu = (e, key, item) => {
+    if (menuUnduh?.key === key) {
+      setMenuUnduh(null);
+      return;
+    }
+
+    const r = e.currentTarget.getBoundingClientRect();
+    const keAtas = window.innerHeight - r.bottom < 220;
+
+    setMenuUnduh({
+      key,
+      item,
+      style: {
+        right: document.documentElement.clientWidth - r.right,
+        ...(keAtas
+          ? { bottom: window.innerHeight - r.top + 6 }
+          : { top: r.bottom + 6 }),
+      },
+    });
+  };
+
+  const pilihUnduh = (unduh) => {
+    unduh(menuUnduh.item);
+    setMenuUnduh(null);
+  };
 
   // Mengubah data sheet menjadi baris dengan nama kolom asli
   // (misalnya "Nama Pemohon", "Instansi 1") dari daftar detail
@@ -212,24 +337,7 @@ export default function LaporanUnduhan({ onNavigate }) {
   };
 
   // Data yang akan dimasukkan ke file Excel
-  const dataExport = dataTerfilter.map((item, index) => ({
-    No: index + 1,
-    "Tanggal Surat Masuk": formatTanggal(
-      getValue(item, "Tanggal Surat Masuk")
-    ),
-    "Nama Pemohon": getValue(item, "Nama Pemohon"),
-    "Instansi 1": getValue(item, "Instansi 1"),
-    "Instansi 2": getValue(item, "Instansi 2"),
-    "Jenis Instansi": getValue(item, "Jenis Instansi"),
-    "Menghubungi via": getValue(item, "Menghubungi via"),
-    "Keperluan": getValue(item, "Keperluan"),
-    "Jenis Pelayanan": getValue(item, "Jenis Pelayanan"),
-    "Penanggung Jawab": getValue(item, "Penanggung Jawab"),
-    "Status": getValue(item, "Status"),
-    "Tanggal Selesai": formatTanggal(
-      getValue(item, "Tanggal Selesai")
-    ),
-  }));
+  const dataExport = dataTerfilter.map(buatBarisExport);
 
   // Unduh Excel
   const unduhExcel = () => {
@@ -238,19 +346,7 @@ export default function LaporanUnduhan({ onNavigate }) {
       return;
     }
 
-    const worksheet = XLSX.utils.json_to_sheet(dataExport);
-    const workbook = XLSX.utils.book_new();
-
-    XLSX.utils.book_append_sheet(
-      workbook,
-      worksheet,
-      "Laporan Pelayanan"
-    );
-
-    XLSX.writeFile(
-      workbook,
-      "Laporan_Pelayanan_BKAT.xlsx"
-    );
+    simpanExcel(dataExport, "Laporan_Pelayanan_BKAT");
   };
 
   // Unduh PDF
@@ -549,18 +645,19 @@ export default function LaporanUnduhan({ onNavigate }) {
                 <th>Jenis Pelayanan</th>
                 <th>Penanggung Jawab</th>
                 <th>Status</th>
+                <th className="laporan-col-unduh">Unduh</th>
               </tr>
             </thead>
 
             <tbody>
               {dataTerfilter.length > 0 ? (
-                dataTerfilter.map((item, index) => (
-                  <tr
-                    key={
-                      getValue(item, "ID_Internal") ||
-                      `${getValue(item, "Nama Pemohon")}-${index}`
-                    }
-                  >
+                dataTerfilter.map((item, index) => {
+                  const key =
+                    getValue(item, "ID_Internal") ||
+                    `${getValue(item, "Nama Pemohon")}-${index}`;
+
+                  return (
+                  <tr key={key}>
                     <td>{index + 1}</td>
                     <td>
                       {formatTanggal(
@@ -589,11 +686,25 @@ export default function LaporanUnduhan({ onNavigate }) {
                         {getValue(item, "Status") || "Belum diisi"}
                       </span>
                     </td>
+                    <td className="laporan-col-unduh">
+                      <button
+                        type="button"
+                        className="laporan-row-button"
+                        aria-label={`Unduh data ${getValue(item, "Nama Pemohon")}`}
+                        aria-haspopup="true"
+                        aria-expanded={menuUnduh?.key === key}
+                        onClick={(e) => bukaMenu(e, key, item)}
+                      >
+                        <Download size={15} />
+                        <ChevronDown size={13} />
+                      </button>
+                    </td>
                   </tr>
-                ))
+                  );
+                })
               ) : (
                 <tr>
-                  <td colSpan="7" className="laporan-empty">
+                  <td colSpan="8" className="laporan-empty">
                     Tidak ada data yang sesuai dengan filter.
                   </td>
                 </tr>
@@ -603,6 +714,27 @@ export default function LaporanUnduhan({ onNavigate }) {
         </div>
       </section>
     </div>
+
+        {menuUnduh &&
+          createPortal(
+            <div className="laporan-row-menu" style={menuUnduh.style}>
+              <button type="button" onClick={() => pilihUnduh(unduhExcelBaris)}>
+                <FileSpreadsheet size={16} color="#16865a" />
+                Unduh Excel
+              </button>
+              <button type="button" onClick={() => pilihUnduh(unduhPDFBaris)}>
+                <FileText size={16} color="#c0392b" />
+                Unduh PDF
+              </button>
+              {(menuUnduh.item.files || []).map((f, i) => (
+                <a key={i} href={f.isi} download={f.nama} title={f.nama} onClick={() => setMenuUnduh(null)}>
+                  <Download size={16} />
+                  <span>{f.nama}</span>
+                </a>
+              ))}
+            </div>,
+            document.body
+          )}
 
       </main>
     </div>

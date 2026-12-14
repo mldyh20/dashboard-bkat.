@@ -7,6 +7,8 @@ import DetailPemohon from "../DetailPemohon.jsx";
 import { fieldUntuk } from "../FieldDetail.js";
 import { JENIS_LAYANAN, cocokJenis } from "../JenisLayanan.js";
 import useSheetData from "../useSheetData.js";
+import { hapusData } from "./TambahData/simpanData.js";
+import EditData from "./TambahData/EditData.jsx";
 
 import "./DataPelayanan.css";
 
@@ -36,6 +38,15 @@ export default function DataPelayanan({ onNavigate, jenis = "Semua" }) {
   const total = dataJenis.length;
   const selesai = dataJenis.filter((d) => d.status === "Selesai").length;
   const proses = dataJenis.filter((d) => d.status === "Proses").length;
+
+  const [nomorEdit, setNomorEdit] = useState(null); // data yang sedang diedit
+
+  // Hapus satu data setelah dikonfirmasi
+  const hapus = (item) => {
+    if (window.confirm(`Hapus data "${item.nama}"? Data tidak bisa dikembalikan.`)) {
+      hapusData(item.no);
+    }
+  };
 
   const judul = jenis === "Semua" ? "Data Pelayanan" : jenis;
 
@@ -117,7 +128,7 @@ export default function DataPelayanan({ onNavigate, jenis = "Semua" }) {
             </select>
           </div>
 
-          <DataTable data={filtered} onPilih={setDipilih} />
+          <DataTable data={filtered} onPilih={setDipilih} onHapus={hapus} onEdit={(item) => setNomorEdit(item.no)} />
         </section>
 
         {dipilih && (
@@ -126,6 +137,10 @@ export default function DataPelayanan({ onNavigate, jenis = "Semua" }) {
             fields={fieldUntuk(dipilih.jenis)}
             onClose={() => setDipilih(null)}
           />
+        )}
+
+        {nomorEdit && (
+          <EditData nomor={nomorEdit} onSelesai={() => setNomorEdit(null)} />
         )}
 
         <footer>

@@ -1,0 +1,6 @@
+/* Warna form Permintaan Data */
+.form-permintaan {
+  --aksen: #2c62a3;
+  --lembut: #eef4fd;
+  --cincin: rgba(44, 98, 163, 0.2);
+}

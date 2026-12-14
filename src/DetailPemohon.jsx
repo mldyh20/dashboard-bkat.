@@ -70,6 +70,22 @@ function Isi({ isi }) {
   ));
 }
 
+// File yang diunggah lewat form (disimpan sebagai data URL) -> Blob, supaya bisa dibuka di tab baru
+function bukaFileUnggahan(f) {
+  try {
+    const [head, base64] = f.isi.split(",");
+    const mime = (head.match(/data:([^;]+)/) || [])[1] || "application/octet-stream";
+    const bin = atob(base64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([bytes], { type: mime }));
+    window.open(url, "_blank", "noopener");
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch {
+    alert("File tidak bisa dibuka.");
+  }
+}
+
 // Popup profil pemohon.
 // Pakai: {dipilih && <DetailPemohon data={dipilih} fields={fieldUntuk(dipilih.jenis)} onClose={() => setDipilih(null)} />}
 // fields kosong = tampilkan semua kolom yang terisi.
@@ -84,6 +100,7 @@ export default function DetailPemohon({ data, fields, onClose }) {
   const semua = susunBaris(data, fields).filter(([kolom]) => !SEMBUNYI.includes(norm(kolom)));
   const file = data.detail.filter(([kolom, isi]) => adaFile(kolom, isi));
   const baris = semua.filter(([kolom, isi]) => !adaFile(kolom, isi));
+  const unggahan = Array.isArray(data.files) ? data.files : [];
 
   return (
     <div className="dp-overlay" onClick={onClose}>
@@ -112,7 +129,24 @@ export default function DetailPemohon({ data, fields, onClose }) {
           ))}
 
           <h3 className="dp-subjudul">File Lampiran</h3>
-          {file.length === 0 && <p className="dp-kosong">Belum ada file yang dicantumkan.</p>}
+          {file.length === 0 && unggahan.length === 0 && (
+            <p className="dp-kosong">Belum ada file yang dicantumkan.</p>
+          )}
+          {unggahan.map((f, i) => (
+            <div className="dp-row" key={f.nama + i}>
+              <span className="dp-label">Lampiran {i + 1}</span>
+              <span className="dp-isi">
+                <span>{f.nama}</span>
+                <br />
+                <button type="button" className="dp-file" onClick={() => bukaFileUnggahan(f)}>
+                  Buka file
+                </button>
+                <a className="dp-file" href={f.isi} download={f.nama}>
+                  Unduh
+                </a>
+              </span>
+            </div>
+          ))}
           {file.map(([kolom, isi]) => (
             <div className="dp-row" key={kolom}>
               <span className="dp-label">{kolom}</span>

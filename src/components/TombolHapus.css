@@ -1,0 +1,29 @@
+.tombol-hapus {
+  padding: 6px 14px;
+  color: #c0392b;
+  background: #fdecea;
+  border: 1px solid #f6cfcb;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tombol-hapus:hover {
+  color: #ffffff;
+  background: #c0392b;
+}
+
+.tombol-edit {
+  margin-right: 8px;
+  padding: 6px 14px;
+  color: #1f4a82;
+  background: #e3eefb;
+  border: 1px solid #c3d8f3;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}

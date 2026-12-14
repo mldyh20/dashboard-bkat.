@@ -1,0 +1,6 @@
+/* Warna form Narasumber */
+.form-narasumber {
+  --aksen: #a8660c;
+  --lembut: #fdf5e6;
+  --cincin: rgba(168, 102, 12, 0.2);
+}

@@ -85,6 +85,7 @@
   text-decoration: none;
 }
 .dp-modal .dp-file:hover { background: #12356b; }
+.dp-modal button.dp-file { border: 0; cursor: pointer; font: inherit; font-weight: 600; margin-top: 6px; }
 
 @media (max-width: 560px) {
   .dp-modal .dp-row { grid-template-columns: 1fr; gap: 2px; }

@@ -1,4 +1,3 @@
-
 /* RINGKASAN STATISTIK */
 
 .pelayanan-stats {
@@ -122,4 +121,87 @@
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+
+/* ===== POPUP KONFIRMASI HAPUS ===== */
+.kh-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(18, 36, 66, 0.55);
+  backdrop-filter: blur(2px);
+}
+.kh-modal {
+  width: 100%;
+  max-width: 400px;
+  padding: 26px 26px 22px;
+  background: #fff;
+  border-radius: 18px;
+  border-top: 5px solid #d64545;
+  box-shadow: 0 20px 50px rgba(18, 53, 107, 0.3);
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  text-align: center;
+  line-height: 1.5;
+}
+.kh-ikon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #fdeaea;
+  color: #d64545;
+}
+.kh-modal h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #12356b;
+}
+.kh-teks {
+  margin: 0 0 22px;
+  font-size: 13px;
+  color: #5b6b82;
+  word-break: break-word;
+}
+.kh-teks strong {
+  color: #1c2a42;
+}
+.kh-aksi {
+  display: flex;
+  gap: 10px;
+}
+.kh-btn {
+  flex: 1;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.kh-batal {
+  background: #e8edf5;
+  color: #2c3e5c;
+}
+.kh-batal:hover {
+  background: #d6deeb;
+}
+.kh-hapus {
+  background: #d64545;
+  color: #fff;
+}
+.kh-hapus:hover {
+  background: #b83636;
+}
+.kh-btn:focus-visible {
+  outline: 2px solid #1a4d8f;
+  outline-offset: 2px;
 }

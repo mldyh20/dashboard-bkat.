@@ -1,0 +1,6 @@
+/* Warna form Bimbingan Teknis Tugas Akhir */
+.form-bimbingan {
+  --aksen: #6347ad;
+  --lembut: #f5f0fc;
+  --cincin: rgba(99, 71, 173, 0.2);
+}

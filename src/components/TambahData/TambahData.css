@@ -1,0 +1,78 @@
+/* HALAMAN TAMBAH DATA */
+.tambah-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  color: #26364b;
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+.tambah-page h2 {
+  margin: 0;
+  color: #243c5b;
+  font-size: 18px;
+}
+
+.tambah-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.tambah-kartu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 26px 22px;
+  color: #243c5b;
+  background: #ffffff;
+  border: 1px solid #dce5f0;
+  border-top: 5px solid var(--warna);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(28, 55, 90, 0.06);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tambah-ikon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  color: #ffffff;
+  background: var(--warna);
+  border-radius: 13px;
+}
+
+.tambah-kartu strong {
+  font-size: 15px;
+}
+
+.tambah-kartu small {
+  color: #7b899d;
+  font-size: 12px;
+}
+
+.tambah-kembali {
+  display: flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  color: #1f4a82;
+  background: #ffffff;
+  border: 1px solid #c3d8f3;
+  border-radius: 9px;
+  font: 600 12px 'Inter', Arial, sans-serif;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tambah-kembali:hover {
+  background: #e3eefb;
+}

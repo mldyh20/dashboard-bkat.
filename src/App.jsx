@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Dashboard from "./Dashboard.jsx";
-import Tambahdata from "./Tambahdata.jsx";
+import Tambahdata from "./components/TambahData/TambahData.jsx";
 import DataPelayanan from "./components/DataPelayanan.jsx";
 import Laporan from "./components/Laporan.jsx";
 

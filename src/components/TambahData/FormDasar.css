@@ -1,0 +1,125 @@
+/* GAYA BERSAMA SEMUA FORM (warna diatur di CSS tiap form) */
+.form-data,
+.form-data * {
+  box-sizing: border-box;
+}
+
+.form-data {
+  width: 100%;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #dce5f0;
+  border-top: 5px solid var(--aksen);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(28, 55, 90, 0.06);
+}
+
+.form-data h2 {
+  margin: 0 0 22px;
+  padding-bottom: 16px;
+  color: #243c5b;
+  border-bottom: 1px solid #edf1f6;
+  font-size: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding: 24px;
+  background: var(--lembut);
+  border-radius: 12px;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: #394b66;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-grid .penuh {
+  grid-column: 1 / -1;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  color: #35465c;
+  background: #ffffff;
+  border: 1px solid #d3dcea;
+  border-radius: 9px;
+  outline: none;
+  font: 400 13px 'Inter', Arial, sans-serif;
+}
+
+.form-grid textarea {
+  resize: vertical;
+}
+
+.form-grid input:focus,
+.form-grid select:focus,
+.form-grid textarea:focus {
+  border-color: var(--aksen);
+  box-shadow: 0 0 0 3px var(--cincin);
+}
+
+.form-grid input[readonly] {
+  color: #6b7b92;
+  background: #eef2f7;
+}
+
+.form-grid input[type="file"] {
+  padding: 14px;
+  border: 2px dashed var(--aksen);
+  cursor: pointer;
+}
+
+.form-data > button {
+  display: block;
+  margin: 22px 0 0 auto;
+  padding: 13px 28px;
+  color: #ffffff;
+  background: var(--aksen);
+  border: none;
+  border-radius: 10px;
+  font: 600 13px 'Inter', Arial, sans-serif;
+  cursor: pointer;
+}
+
+.form-data > button:hover {
+  filter: brightness(0.9);
+}
+
+.form-data > button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.form-data > p {
+  margin: 14px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+}
+
+@media (max-width: 650px) {
+  .form-data {
+    padding: 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .form-data > button {
+    width: 100%;
+  }
+}

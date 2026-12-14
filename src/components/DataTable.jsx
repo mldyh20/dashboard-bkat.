@@ -1,7 +1,8 @@
 import React from "react";
 import "./DataTable.css";
+import "./TombolHapus.css";
 
-export default function DataTable({ data, onPilih }) {
+export default function DataTable({ data, onPilih, onHapus, onEdit }) {
   return (
     <div className="table-scroll">
       <table className="service-table">
@@ -11,6 +12,7 @@ export default function DataTable({ data, onPilih }) {
             <th>Instansi</th>
             <th>Jenis Pelayanan</th>
             <th>Status</th>
+            {onHapus && <th>Aksi</th>}
           </tr>
         </thead>
 
@@ -48,11 +50,24 @@ export default function DataTable({ data, onPilih }) {
                     {item.status}
                   </span>
                 </td>
+
+                {onHapus && (
+                  <td>
+                    {onEdit && (
+                      <button type="button" className="tombol-edit" onClick={() => onEdit(item)}>
+                        Edit
+                      </button>
+                    )}
+                    <button type="button" className="tombol-hapus" onClick={() => onHapus(item)}>
+                      Hapus
+                    </button>
+                  </td>
+                )}
               </tr>
             ))
           ) : (
             <tr>
-              <td colSpan="4" className="empty-row">
+              <td colSpan={onHapus ? 5 : 4} className="empty-row">
                 Data tidak ditemukan.
               </td>
             </tr>

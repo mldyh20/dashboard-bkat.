@@ -555,6 +555,96 @@
 
 
 /* =========================================
+   MENU UNDUH PER BARIS
+========================================= */
+/* kolom Unduh menempel di kanan saat tabel digeser */
+.laporan-table .laporan-col-unduh {
+  position: sticky;
+  right: 0;
+  width: 80px;
+  text-align: center;
+}
+
+.laporan-table th.laporan-col-unduh {
+  background: #2c62a3;
+}
+
+.laporan-table td.laporan-col-unduh {
+  background: #ffffff;
+  box-shadow: -4px 0 8px rgba(28, 55, 90, 0.06);
+}
+
+.laporan-table tbody tr:nth-child(even) td.laporan-col-unduh {
+  background: #f1f6fc;
+}
+
+.laporan-table tbody tr:hover td.laporan-col-unduh {
+  background: #e3eefb;
+}
+
+.laporan-row-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 9px;
+  color: #1f4a82;
+  background: #ffffff;
+  border: 1px solid #c3d8f3;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.laporan-row-button:hover,
+.laporan-row-button[aria-expanded="true"] {
+  color: #ffffff;
+  background: #3975bd;
+  border-color: #3975bd;
+}
+
+.laporan-row-menu {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  width: 160px;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid #dce5f0;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(28, 55, 90, 0.18);
+}
+
+.laporan-row-menu a,
+.laporan-row-menu button {
+  box-sizing: border-box;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 10px;
+  color: #26364b;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.laporan-row-menu a span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.laporan-row-menu a:hover,
+.laporan-row-menu button:hover {
+  background: #e3eefb;
+}
+
+
+/* =========================================
    RESPONSIVE TABLET
 ========================================= */
 @media (max-width: 1100px) {

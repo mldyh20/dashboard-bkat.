@@ -1,0 +1,6 @@
+/* Warna form Kerja Praktek/Magang */
+.form-magang {
+  --aksen: #1f8059;
+  --lembut: #ecf8f2;
+  --cincin: rgba(31, 128, 89, 0.2);
+}
