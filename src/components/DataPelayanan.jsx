@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-
+import { Trash2 } from "lucide-react";
 import Sidebar from "./Sidebar.jsx";
 import Header from "./Header.jsx";
 import DataTable from "./DataTable.jsx";
@@ -17,7 +17,7 @@ export default function DataPelayanan({ onNavigate, jenis = "Semua" }) {
 
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("Semua");
-  const [dipilih, setDipilih] = useState(null); // pemohon yang namanya diklik
+  const [dipilih, setDipilih] = useState(null); 
 
   // Data sesuai menu jenis layanan yang diklik di sidebar
   const dataJenis = useMemo(
@@ -41,11 +41,11 @@ export default function DataPelayanan({ onNavigate, jenis = "Semua" }) {
 
   const [nomorEdit, setNomorEdit] = useState(null); // data yang sedang diedit
 
-  // Hapus satu data setelah dikonfirmasi
-  const hapus = (item) => {
-    if (window.confirm(`Hapus data "${item.nama}"? Data tidak bisa dikembalikan.`)) {
-      hapusData(item.no);
-    }
+  const [akanHapus, setAkanHapus] = useState(null); // data yang menunggu konfirmasi
+
+  const hapus = () => {
+    hapusData(akanHapus.no);
+    setAkanHapus(null);
   };
 
   const judul = jenis === "Semua" ? "Data Pelayanan" : jenis;
@@ -128,7 +128,7 @@ export default function DataPelayanan({ onNavigate, jenis = "Semua" }) {
             </select>
           </div>
 
-          <DataTable data={filtered} onPilih={setDipilih} onHapus={hapus} onEdit={(item) => setNomorEdit(item.no)} />
+          <DataTable data={filtered} onPilih={setDipilih} onHapus={setAkanHapus} onEdit={(item) => setNomorEdit(item.no)} />
         </section>
 
         {dipilih && (
@@ -141,6 +141,33 @@ export default function DataPelayanan({ onNavigate, jenis = "Semua" }) {
 
         {nomorEdit && (
           <EditData nomor={nomorEdit} onSelesai={() => setNomorEdit(null)} />
+        )}
+
+        {/* POPUP KONFIRMASI HAPUS */}
+        {akanHapus && (
+          <div
+            className="kh-overlay"
+            onClick={(e) => e.target === e.currentTarget && setAkanHapus(null)}
+            onKeyDown={(e) => e.key === "Escape" && setAkanHapus(null)}
+          >
+            <div className="kh-modal" role="alertdialog" aria-modal="true" aria-labelledby="kh-judul">
+              <div className="kh-ikon">
+                <Trash2 size={26} />
+              </div>
+              <h2 id="kh-judul">Hapus data ini?</h2>
+              <p className="kh-teks">
+                Data <strong>{akanHapus.nama}</strong> akan dihapus dan tidak bisa dikembalikan.
+              </p>
+              <div className="kh-aksi">
+                <button type="button" className="kh-btn kh-batal" autoFocus onClick={() => setAkanHapus(null)}>
+                  Batal
+                </button>
+                <button type="button" className="kh-btn kh-hapus" onClick={hapus}>
+                  Ya, hapus
+                </button>
+              </div>
+            </div>
+          </div>
         )}
 
         <footer>

@@ -245,7 +245,7 @@
   background: linear-gradient(90deg, #7a5cc7, #3975bd);
 }
 
-.laporan-page > section:nth-of-type(3)::before {
+.laporan-page > section:nth-of-type(2)::before {
   background: linear-gradient(90deg, #3975bd, #14a3a8);
 }
 
@@ -324,7 +324,7 @@
 ========================================= */
 .laporan-filter-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
   padding: 24px;
   background: #f5f0fc;

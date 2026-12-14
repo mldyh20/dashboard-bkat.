@@ -9,7 +9,6 @@ import {
   Users,
   CheckCircle,
   Clock,
-  Search,
   RotateCcw,
   ChevronDown,
 } from "lucide-react";
@@ -141,15 +140,20 @@ const unduhPDFBaris = (item) => {
   doc.save(`${buatNamaFile(item)}.pdf`);
 };
 
+// Pilihan dropdown: [nilai yang tersimpan di data, tulisan yang tampil]
+const PILIHAN_PELAYANAN = [
+  ["Kerja Praktek/Magang", "Kerja Praktik/Magang"],
+  ["Permintaan Data", "Permintaan Data"],
+  ["Bimbingan Teknis Tugas Akhir", "Bimbingan Tugas Akhir"],
+  ["Narasumber", "Narasumber"],
+];
+const PILIHAN_INSTANSI = ["Instansi 1", "Instansi 2"];
+
 export default function LaporanUnduhan({ onNavigate }) {
   const { data: dataSheet, loading, error } = useLocalData();
 
-  const [tanggalAwal, setTanggalAwal] = useState("");
-  const [tanggalAkhir, setTanggalAkhir] = useState("");
   const [jenisPelayanan, setJenisPelayanan] = useState("Semua");
   const [jenisInstansi, setJenisInstansi] = useState("Semua");
-  const [status, setStatus] = useState("Semua");
-  const [kataKunci, setKataKunci] = useState("");
 
   // Menu unduh per baris yang sedang terbuka
   const [menuUnduh, setMenuUnduh] = useState(null);
@@ -212,102 +216,25 @@ export default function LaporanUnduhan({ onNavigate }) {
     [dataSheet]
   );
 
-  // Mengambil pilihan jenis pelayanan dari data
-  const daftarJenisPelayanan = useMemo(() => {
-    const hasil = dataPelayanan.flatMap((item) =>
-      getJenisPelayanan(getValue(item, "Jenis Pelayanan"))
-    );
-
-    return [...new Set(hasil)].sort();
-  }, [dataPelayanan]);
-
-  // Mengambil pilihan jenis instansi dari data
-  const daftarInstansi = useMemo(() => {
-    const hasil = dataPelayanan
-      .map((item) => getValue(item, "Jenis Instansi"))
-      .filter(Boolean);
-
-    return [...new Set(hasil)].sort();
-  }, [dataPelayanan]);
-
-  // Mengambil pilihan status dari data
-  const daftarStatus = useMemo(() => {
-    const hasil = dataPelayanan
-      .map((item) => getValue(item, "Status"))
-      .filter(Boolean);
-
-    return [...new Set(hasil)].sort();
-  }, [dataPelayanan]);
-
   // Filter data laporan
   const dataTerfilter = useMemo(() => {
     return dataPelayanan.filter((item) => {
-      const tanggal = getValue(item, "Tanggal Surat Masuk");
       const jenis = getJenisPelayanan(
         getValue(item, "Jenis Pelayanan")
       );
-      const instansi = getValue(item, "Jenis Instansi");
-      const statusData = getValue(item, "Status");
-
-      const tanggalObj = parseTanggal(tanggal);
-
-      const cocokTanggalAwal =
-        !tanggalAwal ||
-        (tanggalObj &&
-          !Number.isNaN(tanggalObj.getTime()) &&
-          tanggalObj >= new Date(`${tanggalAwal}T00:00:00`));
-
-      const cocokTanggalAkhir =
-        !tanggalAkhir ||
-        (tanggalObj &&
-          !Number.isNaN(tanggalObj.getTime()) &&
-          tanggalObj <= new Date(`${tanggalAkhir}T23:59:59`));
 
       const cocokJenis =
         jenisPelayanan === "Semua" ||
         jenis.includes(jenisPelayanan);
 
+      // tampilkan data yang kolom instansi terpilihnya terisi
       const cocokInstansi =
         jenisInstansi === "Semua" ||
-        instansi === jenisInstansi;
+        String(getValue(item, jenisInstansi)).trim() !== "";
 
-      const cocokStatus =
-        status === "Semua" || statusData === status;
-
-      const pencarian = kataKunci.toLowerCase();
-
-      const cocokKataKunci =
-        !pencarian ||
-        [
-          getValue(item, "Nama Pemohon"),
-          getValue(item, "Instansi 1"),
-          getValue(item, "Instansi 2"),
-          getValue(item, "Keperluan"),
-          getValue(item, "Penanggung Jawab"),
-          getValue(item, "Jenis Pelayanan"),
-        ]
-          .join(" ")
-          .toLowerCase()
-          .includes(pencarian);
-
-      return (
-        cocokTanggalAwal &&
-        cocokTanggalAkhir &&
-        cocokJenis &&
-        cocokInstansi &&
-        cocokStatus &&
-        cocokKataKunci
-      );
+      return cocokJenis && cocokInstansi;
     });
-  }, [
-    dataPelayanan,
-    tanggalAwal,
-    tanggalAkhir,
-    jenisPelayanan,
-    jenisInstansi,
-    status,
-    kataKunci,
-  ]);
+  }, [dataPelayanan, jenisPelayanan, jenisInstansi]);
 
   // Menghitung jumlah kategori pelayanan.
   // Satu permohonan dengan dua jenis pelayanan dihitung pada dua kategori.
@@ -328,96 +255,8 @@ export default function LaporanUnduhan({ onNavigate }) {
 
   // Mengembalikan filter ke kondisi awal
   const resetFilter = () => {
-    setTanggalAwal("");
-    setTanggalAkhir("");
     setJenisPelayanan("Semua");
     setJenisInstansi("Semua");
-    setStatus("Semua");
-    setKataKunci("");
-  };
-
-  // Data yang akan dimasukkan ke file Excel
-  const dataExport = dataTerfilter.map(buatBarisExport);
-
-  // Unduh Excel
-  const unduhExcel = () => {
-    if (dataExport.length === 0) {
-      alert("Tidak ada data yang dapat diunduh.");
-      return;
-    }
-
-    simpanExcel(dataExport, "Laporan_Pelayanan_BKAT");
-  };
-
-  // Unduh PDF
-  const unduhPDF = () => {
-    if (dataTerfilter.length === 0) {
-      alert("Tidak ada data yang dapat diunduh.");
-      return;
-    }
-
-    const doc = new jsPDF({
-      orientation: "landscape",
-      unit: "mm",
-      format: "a4",
-    });
-
-    doc.setFontSize(15);
-    doc.text("LAPORAN PELAYANAN DATA DAN INFORMASI AIR TANAH", 14, 15);
-
-    doc.setFontSize(10);
-    doc.text(
-      `Periode: ${tanggalAwal || "Semua tanggal"} sampai ${
-        tanggalAkhir || "Semua tanggal"
-      }`,
-      14,
-      23
-    );
-
-    doc.text(
-      `Total permohonan: ${dataTerfilter.length} | Jumlah kategori pelayanan: ${jumlahKategori}`,
-      14,
-      29
-    );
-
-    autoTable(doc, {
-      startY: 35,
-      head: [
-        [
-          "No",
-          "Tanggal",
-          "Nama Pemohon",
-          "Instansi",
-          "Jenis Pelayanan",
-          "Penanggung Jawab",
-          "Status",
-        ],
-      ],
-      body: dataTerfilter.map((item, index) => [
-        index + 1,
-        formatTanggal(getValue(item, "Tanggal Surat Masuk")),
-        getValue(item, "Nama Pemohon") || "-",
-        [
-          getValue(item, "Instansi 1"),
-          getValue(item, "Instansi 2"),
-        ]
-          .filter(Boolean)
-          .join(" / ") || "-",
-        getValue(item, "Jenis Pelayanan") || "-",
-        getValue(item, "Penanggung Jawab") || "-",
-        getValue(item, "Status") || "-",
-      ]),
-      styles: {
-        fontSize: 8,
-        cellPadding: 3,
-      },
-      headStyles: {
-        fillColor: [35, 75, 130],
-      },
-      theme: "grid",
-    });
-
-    doc.save("Laporan_Pelayanan_BKAT.pdf");
   };
 
   return (
@@ -512,33 +351,15 @@ export default function LaporanUnduhan({ onNavigate }) {
 
         <div className="laporan-filter-grid">
           <div className="laporan-field">
-            <label>Tanggal Awal</label>
-            <input
-              type="date"
-              value={tanggalAwal}
-              onChange={(e) => setTanggalAwal(e.target.value)}
-            />
-          </div>
-
-          <div className="laporan-field">
-            <label>Tanggal Akhir</label>
-            <input
-              type="date"
-              value={tanggalAkhir}
-              onChange={(e) => setTanggalAkhir(e.target.value)}
-            />
-          </div>
-
-          <div className="laporan-field">
             <label>Jenis Pelayanan</label>
             <select
               value={jenisPelayanan}
               onChange={(e) => setJenisPelayanan(e.target.value)}
             >
               <option value="Semua">Semua Pelayanan</option>
-              {daftarJenisPelayanan.map((jenis) => (
-                <option key={jenis} value={jenis}>
-                  {jenis}
+              {PILIHAN_PELAYANAN.map(([nilai, label]) => (
+                <option key={nilai} value={nilai}>
+                  {label}
                 </option>
               ))}
             </select>
@@ -551,73 +372,13 @@ export default function LaporanUnduhan({ onNavigate }) {
               onChange={(e) => setJenisInstansi(e.target.value)}
             >
               <option value="Semua">Semua Instansi</option>
-              {daftarInstansi.map((instansi) => (
+              {PILIHAN_INSTANSI.map((instansi) => (
                 <option key={instansi} value={instansi}>
                   {instansi}
                 </option>
               ))}
             </select>
           </div>
-
-          <div className="laporan-field">
-            <label>Status Pelayanan</label>
-            <select
-              value={status}
-              onChange={(e) => setStatus(e.target.value)}
-            >
-              <option value="Semua">Semua Status</option>
-              {daftarStatus.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="laporan-field laporan-search-field">
-            <label>Cari Data</label>
-            <div className="laporan-search-box">
-              <Search size={17} />
-              <input
-                type="text"
-                placeholder="Cari nama atau instansi..."
-                value={kataKunci}
-                onChange={(e) => setKataKunci(e.target.value)}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Tombol unduhan */}
-      <section className="laporan-download-panel">
-        <div>
-          <h3>Unduh Laporan</h3>
-          <p>
-            Unduh {dataTerfilter.length} data sesuai filter yang dipilih.
-          </p>
-        </div>
-
-        <div className="laporan-download-actions">
-          <button
-            type="button"
-            className="laporan-download-button excel"
-            onClick={unduhExcel}
-          >
-            <FileSpreadsheet size={18} />
-            Unduh Excel
-            <Download size={16} />
-          </button>
-
-          <button
-            type="button"
-            className="laporan-download-button pdf"
-            onClick={unduhPDF}
-          >
-            <FileText size={18} />
-            Unduh PDF
-            <Download size={16} />
-          </button>
         </div>
       </section>
 

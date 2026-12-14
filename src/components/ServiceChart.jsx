@@ -8,24 +8,22 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-
-// =====================================
-// DATA JENIS PELAYANAN
-// =====================================
-
-const data = [
-  { name: "Permintaan Data", jumlah: 40 },
-  { name: "Kerja Praktek/Magang", jumlah: 11 },
-  { name: "Narasumber", jumlah: 10 },
-  { name: "Bimbingan Teknis Tugas Akhir", jumlah: 6 },
-  { name: "Kerjasama", jumlah: 6 },
-];
+import useSheetData from "../useSheetData.js";
+import { JENIS_LAYANAN, cocokJenis } from "../JenisLayanan.js";
 
 // =====================================
 // SERVICE CHART COMPONENT
 // =====================================
 
 export default function ServiceChart() {
+  const { data: pelayanan } = useSheetData();
+
+  // Jumlah permohonan untuk tiap jenis pelayanan
+  const data = JENIS_LAYANAN.map((j) => ({
+    name: j.label,
+    jumlah: pelayanan.filter((d) => cocokJenis(d.jenis, j.label)).length,
+  }));
+
   return (
     <section className="panel">
 
@@ -34,7 +32,7 @@ export default function ServiceChart() {
         <div>
           <h2>Komposisi Jenis Pelayanan</h2>
           <p className="muted">
-            Jumlah kategori layanan (ilustrasi awal)
+            Jumlah permohonan per jenis layanan
           </p>
         </div>
       </div>
@@ -67,6 +65,7 @@ export default function ServiceChart() {
             {/* X AXIS */}
             <XAxis
               type="number"
+              allowDecimals={false}
               tick={{
                 fill: "#8190a5",
                 fontSize: 10,

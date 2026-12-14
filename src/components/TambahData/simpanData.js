@@ -1,4 +1,3 @@
-// Penyimpanan SEMENTARA di localStorage, untuk percobaan sebelum ada database
 export const KUNCI = "data_pelayanan";
 const MAKS_FILE = 2 * 1024 * 1024; // localStorage hanya muat sekitar 5 MB
 
