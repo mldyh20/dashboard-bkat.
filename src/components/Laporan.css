@@ -714,3 +714,57 @@
     width: 100%;
   }
 }
+
+
+/* =========================================
+   ANIMASI
+========================================= */
+@keyframes laporan-naik {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes laporan-muncul {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* bagian halaman muncul berurutan */
+.laporan-heading,
+.laporan-stat-card,
+.laporan-panel {
+  animation: laporan-naik 0.45s ease-out backwards;
+}
+
+.laporan-stat-card:nth-child(1) { animation-delay: 0.10s; }
+.laporan-stat-card:nth-child(2) { animation-delay: 0.18s; }
+.laporan-stat-card:nth-child(3) { animation-delay: 0.26s; }
+.laporan-stat-card:nth-child(4) { animation-delay: 0.34s; }
+
+.laporan-page > section:nth-of-type(1) { animation-delay: 0.40s; }
+.laporan-page > section:nth-of-type(2) { animation-delay: 0.52s; }
+
+/* baris tabel memudar masuk satu per satu */
+.laporan-table tbody tr {
+  animation: laporan-muncul 0.4s ease-out 0.65s backwards;
+}
+
+.laporan-table tbody tr:nth-child(2) { animation-delay: 0.71s; }
+.laporan-table tbody tr:nth-child(3) { animation-delay: 0.77s; }
+.laporan-table tbody tr:nth-child(4) { animation-delay: 0.83s; }
+.laporan-table tbody tr:nth-child(5) { animation-delay: 0.89s; }
+.laporan-table tbody tr:nth-child(n + 6) { animation-delay: 0.95s; }
+
+/* menu unduh per baris */
+.laporan-row-menu {
+  animation: laporan-muncul 0.18s ease-out;
+}
+
+/* matikan animasi untuk pengguna yang mengurangi gerakan */
+@media (prefers-reduced-motion: reduce) {
+  .laporan-page *,
+  .laporan-row-menu {
+    animation: none !important;
+    transition: none !important;
+  }
+}

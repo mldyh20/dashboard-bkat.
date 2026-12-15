@@ -20,6 +20,7 @@ export default function DataPelayanan({ onNavigate, jenis = "Semua" }) {
   const [dipilih, setDipilih] = useState(null); 
 
   // Data sesuai menu jenis layanan yang diklik di sidebar
+
   const dataJenis = useMemo(
     () => data.filter((item) => cocokJenis(item.jenis, jenis)),
     [data, jenis]

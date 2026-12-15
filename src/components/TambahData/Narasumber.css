@@ -4,3 +4,78 @@
   --lembut: #fdf5e6;
   --cincin: rgba(168, 102, 12, 0.2);
 }
+
+/* =========================================
+   ANIMASI
+========================================= */
+@keyframes narasumber-naik {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* kotak form muncul dari bawah */
+.form-narasumber {
+  animation: narasumber-naik 0.45s ease-out backwards;
+}
+
+/* kolom isian muncul satu per satu */
+.form-narasumber .form-grid > * {
+  animation: narasumber-naik 0.4s ease-out backwards;
+}
+.form-narasumber .form-grid > :nth-child(1) { animation-delay: 0.15s; }
+.form-narasumber .form-grid > :nth-child(2) { animation-delay: 0.20s; }
+.form-narasumber .form-grid > :nth-child(3) { animation-delay: 0.25s; }
+.form-narasumber .form-grid > :nth-child(4) { animation-delay: 0.30s; }
+.form-narasumber .form-grid > :nth-child(5) { animation-delay: 0.35s; }
+.form-narasumber .form-grid > :nth-child(6) { animation-delay: 0.40s; }
+.form-narasumber .form-grid > :nth-child(7) { animation-delay: 0.45s; }
+.form-narasumber .form-grid > :nth-child(8) { animation-delay: 0.50s; }
+.form-narasumber .form-grid > :nth-child(9) { animation-delay: 0.55s; }
+.form-narasumber .form-grid > :nth-child(10) { animation-delay: 0.60s; }
+.form-narasumber .form-grid > :nth-child(11) { animation-delay: 0.65s; }
+.form-narasumber .form-grid > :nth-child(12) { animation-delay: 0.70s; }
+
+/* kolom sedikit terangkat saat sedang diisi */
+.form-narasumber input,
+.form-narasumber select {
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.form-narasumber input:focus,
+.form-narasumber select:focus {
+  transform: translateY(-2px);
+}
+
+/* tombol Simpan */
+.form-narasumber > button {
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+.form-narasumber > button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px var(--cincin);
+}
+
+.form-narasumber > button:active {
+  transform: scale(0.96);
+}
+
+/* pesan setelah disimpan */
+.form-narasumber > p {
+  animation: narasumber-naik 0.35s ease-out;
+}
+
+/* matikan animasi untuk pengguna yang mengurangi gerakan */
+@media (prefers-reduced-motion: reduce) {
+  .form-narasumber,
+  .form-narasumber * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

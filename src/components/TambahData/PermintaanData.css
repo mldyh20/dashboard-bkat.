@@ -4,3 +4,78 @@
   --lembut: #eef4fd;
   --cincin: rgba(44, 98, 163, 0.2);
 }
+
+/* =========================================
+   ANIMASI
+========================================= */
+@keyframes permintaan-naik {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* kotak form muncul dari bawah */
+.form-permintaan {
+  animation: permintaan-naik 0.45s ease-out backwards;
+}
+
+/* kolom isian muncul satu per satu */
+.form-permintaan .form-grid > * {
+  animation: permintaan-naik 0.4s ease-out backwards;
+}
+.form-permintaan .form-grid > :nth-child(1) { animation-delay: 0.15s; }
+.form-permintaan .form-grid > :nth-child(2) { animation-delay: 0.20s; }
+.form-permintaan .form-grid > :nth-child(3) { animation-delay: 0.25s; }
+.form-permintaan .form-grid > :nth-child(4) { animation-delay: 0.30s; }
+.form-permintaan .form-grid > :nth-child(5) { animation-delay: 0.35s; }
+.form-permintaan .form-grid > :nth-child(6) { animation-delay: 0.40s; }
+.form-permintaan .form-grid > :nth-child(7) { animation-delay: 0.45s; }
+.form-permintaan .form-grid > :nth-child(8) { animation-delay: 0.50s; }
+.form-permintaan .form-grid > :nth-child(9) { animation-delay: 0.55s; }
+.form-permintaan .form-grid > :nth-child(10) { animation-delay: 0.60s; }
+.form-permintaan .form-grid > :nth-child(11) { animation-delay: 0.65s; }
+.form-permintaan .form-grid > :nth-child(12) { animation-delay: 0.70s; }
+
+/* kolom sedikit terangkat saat sedang diisi */
+.form-permintaan input,
+.form-permintaan select {
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.form-permintaan input:focus,
+.form-permintaan select:focus {
+  transform: translateY(-2px);
+}
+
+/* tombol Simpan */
+.form-permintaan > button {
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+.form-permintaan > button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px var(--cincin);
+}
+
+.form-permintaan > button:active {
+  transform: scale(0.96);
+}
+
+/* pesan setelah disimpan */
+.form-permintaan > p {
+  animation: permintaan-naik 0.35s ease-out;
+}
+
+/* matikan animasi untuk pengguna yang mengurangi gerakan */
+@media (prefers-reduced-motion: reduce) {
+  .form-permintaan,
+  .form-permintaan * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
