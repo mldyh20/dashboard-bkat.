@@ -37,61 +37,10 @@
   width: calc(100% - 250px);
   padding: 28px 34px 20px;
   display: flex;
-  flex-direction: column;/* Tempel di bagian paling bawah Dashboard.css */
-.welcome-aksi {
-  display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 12px;
-}
-
-.btn-tambah {
-  padding: 12px 20px;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  color: #12356b;
-  background: #fff;
-  border: 0;
-  border-radius: 12px;
-  cursor: pointer;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
-  transition: transform 0.12s, box-shadow 0.12s;
-}
-.btn-tambah:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
-}/* Tempel di bagian paling bawah Dashboard.css
-   (kalau blok .welcome-aksi / .btn-tambah versi lama sudah ada, HAPUS dulu, ganti dengan ini) */
-.welcome-aksi {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.btn-tambah {
-  width: auto;
-  padding: 9px 18px;
-  font: inherit;
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;          /* teks tidak turun ke bawah */
-  color: #12356b;
-  background: #fff;
-  border: 0;
-  border-radius: 10px;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-  transition: transform 0.12s, box-shadow 0.12s;
-}
-.btn-tambah:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
-}
   gap: 20px;
 }
-       
+
 /* =========================================
    WELCOME BANNER
 ========================================= */
@@ -360,6 +309,11 @@ footer {
 .kelompok-card strong {
   font-size: 22px;
   color: var(--navy);
+}
+
+.kelompok-card small {
+  color: #7b899d;
+  font-size: 11px;
 }
 
 .kelompok-card:nth-child(6n + 2) {

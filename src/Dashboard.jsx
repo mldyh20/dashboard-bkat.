@@ -21,7 +21,6 @@ const OPSI_JENIS_INSTANSI = [
 export default function Dashboard({ onNavigate }) {
   const { data, loading, error } = useSheetData();
 
-  const [cariInstansi, setCariInstansi] = useState("");
   const [semuaInstansi, setSemuaInstansi] = useState(false);
   const [jenisInstansi, setJenisInstansi] = useState("Semua");
   const [kolomInstansi, setKolomInstansi] = useState("gabungan"); // "gabungan" = Instansi 1 & 2, "instansi" = hanya Instansi 1, "instansi2" = hanya Instansi 2
@@ -80,31 +79,12 @@ export default function Dashboard({ onNavigate }) {
     return [...peta.values()].sort((a, b) => b.jumlah - a.jumlah);
   }, [data, jenisInstansi, kolomInstansi]);
 
-  // REKAP PER KELOMPOK (Akademisi, Swasta, dst.)
-  const rekapKelompok = useMemo(() => {
-    const peta = new Map();
-
-    data.forEach((item) => {
-      const nama = (item.jenisInstansi || "").trim() || "Lainnya";
-      peta.set(nama, (peta.get(nama) || 0) + 1);
-    });
-
-    return [...peta.entries()]
-      .map(([nama, jumlah]) => ({ nama, jumlah }))
-      .sort((a, b) => b.jumlah - a.jumlah);
-  }, [data]);
-
   const terbanyak = rekapInstansi.length ? rekapInstansi[0].jumlah : 1;
 
-  const instansiDicari = rekapInstansi.filter((item) =>
-    item.nama.toLowerCase().includes(cariInstansi.toLowerCase())
-  );
-
-  // Default: 5 terbanyak. Saat mencari / klik "Tampilkan semua", tampilkan semuanya
-  const instansiTampil =
-    semuaInstansi || cariInstansi
-      ? instansiDicari
-      : instansiDicari.slice(0, BATAS_INSTANSI);
+  // Default: 5 terbanyak. Klik "Tampilkan semua" untuk melihat semuanya
+  const instansiTampil = semuaInstansi
+    ? rekapInstansi
+    : rekapInstansi.slice(0, BATAS_INSTANSI);
 
   return (
     <div className="app-layout">
@@ -123,7 +103,7 @@ export default function Dashboard({ onNavigate }) {
           </div>
         </section>
 
-        {loading && <p className="muted">Memuat data dari spreadsheet...</p>}
+        {loading && <p className="muted">Memuat data...</p>}
         {error && <p className="muted">Gagal memuat data: {error}</p>}
 
         {/* KARTU STATISTIK */}
@@ -192,28 +172,21 @@ export default function Dashboard({ onNavigate }) {
                   </option>
                 ))}
               </select>
-
-              <input
-                type="text"
-                className="instansi-cari"
-                value={cariInstansi}
-                onChange={(e) => setCariInstansi(e.target.value)}
-                placeholder="Cari instansi..."
-              />
             </div>
           </div>
 
-          {/* Ringkasan kelompok instansi: hanya yang permintaannya terbanyak */}
-          <div
-            className="kelompok-grid"
-            style={{ gridTemplateColumns: "minmax(130px, 260px)" }}
-          >
-            {rekapKelompok.slice(0, 1).map((k) => (
-              <div className="kelompok-card" key={k.nama}>
-                <span>{k.nama}</span>
-                <strong>{k.jumlah}</strong>
-              </div>
-            ))}
+          {/* 1 instansi dengan permohonan terbanyak */}
+          <div className="kelompok-grid" style={{ gridTemplateColumns: "minmax(130px, 260px)" }}>
+            {rekapInstansi
+              .filter((item) => item.nama !== "Tidak diisi")
+              .slice(0, 1)
+              .map((item) => (
+                <div className="kelompok-card" key={item.nama}>
+                  <span>{item.nama}</span>
+                  <strong>{item.jumlah}</strong>
+                  <small>permohonan</small>
+                </div>
+              ))}
           </div>
 
           {/* Daftar instansi */}
@@ -240,7 +213,7 @@ export default function Dashboard({ onNavigate }) {
             ))}
           </div>
 
-          {!cariInstansi && instansiDicari.length > BATAS_INSTANSI && (
+          {rekapInstansi.length > BATAS_INSTANSI && (
             <button
               type="button"
               className="instansi-toggle"
@@ -248,7 +221,7 @@ export default function Dashboard({ onNavigate }) {
             >
               {semuaInstansi
                 ? "Tampilkan lebih sedikit"
-                : `Tampilkan semua (${instansiDicari.length})`}
+                : `Tampilkan semua (${rekapInstansi.length})`}
             </button>
           )}
         </section>

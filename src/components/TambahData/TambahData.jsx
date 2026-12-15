@@ -19,7 +19,7 @@ const MENU = [
 export default function TambahData({ onNavigate }) {
   const [pilihan, setPilihan] = useState(null);
   const Form = pilihan === null ? null : MENU[pilihan].Form;
-
+  
   return (
     <div className="app-layout">
       <Sidebar activePage="tambah" onNavigate={onNavigate} />
