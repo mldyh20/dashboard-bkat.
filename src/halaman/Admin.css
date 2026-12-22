@@ -1,0 +1,211 @@
+.adm {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  text-align: left;
+  color: #1d3557;
+}
+
+/* ===== JUDUL ===== */
+.adm-judul h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1d3557;
+}
+.adm-judul p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #6b7b92;
+}
+
+/* ===== SAMBUTAN ===== */
+.adm-banner {
+  padding: 22px 26px;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #173b68 0%, #2b5e95 60%, #5b8fc4 100%);
+  color: #ffffff;
+}
+.adm-banner h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.adm-banner p {
+  margin: 0;
+  font-size: 13px;
+  color: #dbe8f6;
+}
+
+.adm-info {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7b92;
+}
+
+/* ===== KARTU RINGKASAN ===== */
+.adm-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.adm-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid #e3eaf3;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(23, 59, 104, 0.05);
+}
+.adm-stat small {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: #6b7b92;
+}
+.adm-stat strong {
+  font-size: 28px;
+  line-height: 1;
+  color: #173b68;
+}
+.adm-ikon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 20px;
+}
+.adm-ikon.biru   { background: #e3effc; color: #2b6cb0; }
+.adm-ikon.oranye { background: #fdecd6; color: #dd7a12; }
+.adm-ikon.hijau  { background: #dcf3e8; color: #1f9a68; }
+
+/* ===== PANEL TABEL ===== */
+.adm-panel {
+  padding: 18px 20px 8px;
+  border: 1px solid #e3eaf3;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(23, 59, 104, 0.05);
+}
+.adm-panel-kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.adm-panel-kepala h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.adm-aksi-kepala {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.adm-link {
+  border: 0;
+  background: none;
+  color: #2b6cb0;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.adm-tombol {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #1f5fbf;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.adm-tombol:hover {
+  background: #17499a;
+}
+
+.adm-tabel-bungkus {
+  overflow-x: auto;
+}
+.adm-tabel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.adm-tabel th {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e3eaf3;
+  color: #6b7b92;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+.adm-tabel td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #eef2f7;
+  vertical-align: middle;
+}
+.adm-tabel td strong {
+  display: block;
+  font-weight: 600;
+}
+.adm-tabel td small {
+  display: block;
+  margin-top: 2px;
+  color: #8a9ab0;
+  font-size: 11px;
+}
+.adm-kosong {
+  padding: 28px 12px !important;
+  text-align: center;
+  color: #8a9ab0;
+}
+
+/* ===== LENCANA STATUS ===== */
+.adm-status {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.adm-status.biru   { background: #dfeafb; color: #1f5fbf; }
+.adm-status.oranye { background: #fde6c8; color: #b4600a; }
+.adm-status.hijau  { background: #d8f1e4; color: #187a52; }
+.adm-status.ungu   { background: #e8e1f8; color: #5a3fb0; }
+.adm-status.merah  { background: #fbdcdc; color: #b42323; }
+
+/* ===== TOMBOL MATA ===== */
+.adm-mata {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d6e2f1;
+  border-radius: 8px;
+  background: #f4f8fd;
+  color: #2b6cb0;
+  cursor: pointer;
+}
+.adm-mata:hover {
+  background: #e3effc;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 800px) {
+  .adm-stats {
+    grid-template-columns: 1fr;
+  }
+}

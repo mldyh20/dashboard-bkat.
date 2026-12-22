@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Trash2 } from "lucide-react";
+
 import Sidebar from "./Sidebar.jsx";
 import Header from "./Header.jsx";
 import DataTable from "./DataTable.jsx";
@@ -7,7 +8,7 @@ import DetailPemohon from "../DetailPemohon.jsx";
 import { fieldUntuk } from "../FieldDetail.js";
 import { JENIS_LAYANAN, cocokJenis } from "../JenisLayanan.js";
 import useSheetData from "../useSheetData.js";
-import { hapusData } from "./TambahData/simpanData.js";
+import { hapusData } from "./simpanData.js";
 import EditData from "./TambahData/EditData.jsx";
 
 import "./DataPelayanan.css";
@@ -17,10 +18,9 @@ export default function DataPelayanan({ onNavigate, jenis = "Semua" }) {
 
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("Semua");
-  const [dipilih, setDipilih] = useState(null); 
+  const [dipilih, setDipilih] = useState(null); // pemohon yang namanya diklik
 
   // Data sesuai menu jenis layanan yang diklik di sidebar
-
   const dataJenis = useMemo(
     () => data.filter((item) => cocokJenis(item.jenis, jenis)),
     [data, jenis]
@@ -40,13 +40,27 @@ export default function DataPelayanan({ onNavigate, jenis = "Semua" }) {
   const selesai = dataJenis.filter((d) => d.status === "Selesai").length;
   const proses = dataJenis.filter((d) => d.status === "Proses").length;
 
-  const [nomorEdit, setNomorEdit] = useState(null); // data yang sedang diedit
+  const [itemEdit, setItemEdit] = useState(null); // data yang sedang diedit
 
   const [akanHapus, setAkanHapus] = useState(null); // data yang menunggu konfirmasi
 
-  const hapus = () => {
-    hapusData(akanHapus.no);
+  const [sedangHapus, setSedangHapus] = useState(false);
+
+  const hapus = async () => {
+    setSedangHapus(true);
+    try {
+      await hapusData(akanHapus.idInternal);
+    } catch (e) {
+      alert(`Gagal menghapus: ${e.message}`);
+    }
+    setSedangHapus(false);
     setAkanHapus(null);
+  };
+
+  // Data lama tanpa ID_Internal tidak bisa diubah dari aplikasi
+  const butuhId = (item, aksi) => {
+    if (item.idInternal) return aksi(item);
+    alert("Data ini belum punya ID_Internal, jadi hanya bisa diubah langsung di Google Sheet.");
   };
 
   const judul = jenis === "Semua" ? "Data Pelayanan" : jenis;
@@ -129,7 +143,7 @@ export default function DataPelayanan({ onNavigate, jenis = "Semua" }) {
             </select>
           </div>
 
-          <DataTable data={filtered} onPilih={setDipilih} onHapus={setAkanHapus} onEdit={(item) => setNomorEdit(item.no)} />
+          <DataTable data={filtered} onPilih={setDipilih} onHapus={(item) => butuhId(item, setAkanHapus)} onEdit={(item) => butuhId(item, setItemEdit)} />
         </section>
 
         {dipilih && (
@@ -140,8 +154,8 @@ export default function DataPelayanan({ onNavigate, jenis = "Semua" }) {
           />
         )}
 
-        {nomorEdit && (
-          <EditData nomor={nomorEdit} onSelesai={() => setNomorEdit(null)} />
+        {itemEdit && (
+          <EditData item={itemEdit} onSelesai={() => setItemEdit(null)} />
         )}
 
         {/* POPUP KONFIRMASI HAPUS */}
@@ -160,11 +174,11 @@ export default function DataPelayanan({ onNavigate, jenis = "Semua" }) {
                 Data <strong>{akanHapus.nama}</strong> akan dihapus dan tidak bisa dikembalikan.
               </p>
               <div className="kh-aksi">
-                <button type="button" className="kh-btn kh-batal" autoFocus onClick={() => setAkanHapus(null)}>
+                <button type="button" className="kh-btn kh-batal" autoFocus disabled={sedangHapus} onClick={() => setAkanHapus(null)}>
                   Batal
                 </button>
-                <button type="button" className="kh-btn kh-hapus" onClick={hapus}>
-                  Ya, hapus
+                <button type="button" className="kh-btn kh-hapus" disabled={sedangHapus} onClick={hapus}>
+                  {sedangHapus ? "Menghapus..." : "Ya, hapus"}
                 </button>
               </div>
             </div>

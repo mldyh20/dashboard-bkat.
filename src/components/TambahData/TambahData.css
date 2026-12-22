@@ -1,3 +1,4 @@
+/* HALAMAN TAMBAH DATA */
 .tambah-page {
   display: flex;
   flex-direction: column;
@@ -8,7 +9,7 @@
   font-family: 'Inter', Arial, sans-serif;
 }
 
-.tambah-page h2 {
+.tambah-page > h2 {
   margin: 0;
   color: #243c5b;
   font-size: 18px;
@@ -35,6 +36,12 @@
   font-family: inherit;
   text-align: left;
   cursor: pointer;
+  
+}
+
+.tambah-kartu:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(28, 55, 90, 0.14);
 }
 
 .tambah-ikon {
@@ -69,7 +76,6 @@
   border-radius: 9px;
   font: 600 12px 'Inter', Arial, sans-serif;
   cursor: pointer;
-  transition: background 0.2s;
 }
 
 .tambah-kembali:hover {

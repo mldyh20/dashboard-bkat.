@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Database, GraduationCap, BookOpen, Mic, ArrowLeft } from "lucide-react";
+import { Database, GraduationCap, BookOpen, Mic, FlaskConical, ArrowLeft } from "lucide-react";
 import Sidebar from "../Sidebar.jsx";
 import Header from "../Header.jsx";
 import PermintaanData from "./PermintaanData.jsx";
 import Magang from "./Magang.jsx";
 import BimbinganTA from "./BimbinganTA.jsx";
 import Narasumber from "./Narasumber.jsx";
+import Laboratorium from "./Laboratorium.jsx";
 import "./TambahData.css";
 
 const MENU = [
@@ -14,12 +15,13 @@ const MENU = [
   { judul: "Kerja Praktek/Magang", info: "Pendaftaran magang mahasiswa", Ikon: GraduationCap, warna: "#1f8059", Form: Magang },
   { judul: "Bimbingan Teknis Tugas Akhir", info: "Bimbingan untuk tugas akhir", Ikon: BookOpen, warna: "#6347ad", Form: BimbinganTA },
   { judul: "Narasumber", info: "Permintaan narasumber", Ikon: Mic, warna: "#a8660c", Form: Narasumber },
+  { judul: "Permintaan Laboratorium", info: "Permohonan layanan laboratorium", Ikon: FlaskConical, warna: "#b0413e", Form: Laboratorium },
 ];
 
 export default function TambahData({ onNavigate }) {
   const [pilihan, setPilihan] = useState(null);
   const Form = pilihan === null ? null : MENU[pilihan].Form;
-  
+
   return (
     <div className="app-layout">
       <Sidebar activePage="tambah" onNavigate={onNavigate} />
@@ -75,15 +77,8 @@ export default function TambahData({ onNavigate }) {
                       onClick={() => setPilihan(i)}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        duration: 0.35,
-                        delay: i * 0.08,
-                        ease: "easeOut",
-                      }}
-                      whileHover={{
-                        y: -4,
-                        boxShadow: "0 10px 22px rgba(28, 55, 90, 0.14)",
-                      }}
+                      transition={{ duration: 0.35, delay: i * 0.08, ease: "easeOut" }}
+                      whileHover={{ y: -4, boxShadow: "0 10px 22px rgba(28, 55, 90, 0.14)" }}
                       whileTap={{ scale: 0.98 }}
                     >
                       <span className="tambah-ikon">

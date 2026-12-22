@@ -1,0 +1,133 @@
+/* ---------- Halaman ---------- */
+.nf {
+  max-width: 1000px;
+  text-align: left;
+  color: #14264a;
+}
+
+.nf h1 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  color: #14264a;
+}
+
+.nf-pesan {
+  padding: 10px 14px;
+  background: #e8f6ee;
+  border-radius: 8px;
+  color: #1c7a48;
+}
+
+/* ---------- Daftar notifikasi ---------- */
+.nf-daftar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nf-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid #e3eaf4;
+  border-left: 5px solid #0b63c9;
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nf-item:hover {
+  background: #f0f7ff;
+}
+
+.nf-item span {
+  color: #66748f;
+  font-size: 13px;
+}
+
+/* ---------- Form ---------- */
+.nf-form {
+  padding: 24px;
+  background: #eef4fe;
+  border-radius: 12px;
+}
+
+.nf-form h3 {
+  margin: 0 0 16px;
+  color: #2c5f9e;
+  font-size: 18px;
+}
+
+.nf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+  margin-bottom: 26px;
+}
+
+.nf-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #344563;
+}
+
+.nf-grid .nf-lebar {
+  grid-column: 1 / -1;
+}
+
+.nf-grid input,
+.nf-grid select,
+.nf-grid textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px 16px;
+  background: #fff;
+  border: 1px solid #d5deec;
+  border-radius: 10px;
+  color: #14264a;
+  font: inherit;
+  font-weight: 400;
+}
+
+.nf-grid input[readonly] {
+  background: #eef1f6;
+  color: #66748f;
+}
+
+/* ---------- Tombol ---------- */
+.nf-aksi {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.nf-aksi button {
+  padding: 10px 22px;
+  border: 1px solid #c8d5e8;
+  border-radius: 8px;
+  background: #fff;
+  color: #344563;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nf-aksi button.utama {
+  background: #0b63c9;
+  border-color: #0b63c9;
+  color: #fff;
+}
+
+/* ---------- Layar kecil ---------- */
+@media (max-width: 700px) {
+  .nf-grid {
+    grid-template-columns: 1fr;
+  }
+}

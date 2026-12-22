@@ -1,0 +1,38 @@
+.bar-peran {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  padding: 8px 16px; background: #16355f; color: #fff; font-size: 13px;
+}
+.bar-peran button {
+  border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff;
+  padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 13px;
+}
+.bar-peran button.aktif { background: #fff; color: #16355f; }
+.bar-peran .spasi { flex: 1; }
+
+.hal { padding: 20px 28px; display: flex; flex-direction: column; gap: 14px; }
+.hal h1 { margin: 0; font-size: 22px; }
+.hal-info { margin: 0; color: #5d6f86; }
+.hal-pesan { margin: 0; color: #2c62a3; font-weight: 600; }
+
+.hal-tabel { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
+.hal-tabel th, .hal-tabel td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #edf1f6; font-size: 14px; vertical-align: top; }
+.hal-tabel th { background: #f3f6fa; color: #4a5c74; }
+.hal-kosong { text-align: center !important; color: #8190a5; padding: 24px !important; }
+
+.badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; background: #e8eef7; color: #2c62a3; }
+.badge.menunggu_admin, .badge.menunggu_katim { background: #fdf1dc; color: #a8660c; }
+.badge.ditugaskan { background: #e4ecfa; color: #2c62a3; }
+.badge.selesai { background: #dff3e8; color: #1f8059; }
+
+.hal-tombol { border: 0; background: #2c62a3; color: #fff; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+.hal-tombol:disabled { opacity: .6; cursor: default; }
+.hal select { padding: 6px; border-radius: 6px; border: 1px solid #c9d3e0; }
+
+.masuk-latar { min-height: 100vh; display: grid; place-items: center; background: #eef3f9; }
+.masuk-kotak { width: 340px; background: #fff; padding: 28px; border-radius: 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 30px rgba(28,55,90,.12); }
+.masuk-kotak h1 { margin: 0; font-size: 20px; }
+.masuk-kotak label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.masuk-kotak input { padding: 9px; border: 1px solid #c9d3e0; border-radius: 6px; }
+.masuk-kotak button { padding: 10px; border: 0; border-radius: 8px; background: #2c62a3; color: #fff; cursor: pointer; }
+.masuk-salah { color: #c0392b; margin: 0; font-size: 13px; }

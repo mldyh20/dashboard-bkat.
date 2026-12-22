@@ -1,2 +1,1 @@
-export const APPS_SCRIPT_URL =
-  "https://script.google.com/macros/s/ISI_ID_DEPLOYMENT_KAMU/exec";
+export const APPS_SCRIPT_URL ="https://script.google.com/macros/s/AKfycbzeIjZwIvJE0GQB30Om203WjNdAzdEfeIWHUiB9l8Mszhx-aiM8AXeebXye9TEj2oQ/exec";

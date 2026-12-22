@@ -19,7 +19,7 @@ import autoTable from "jspdf-autotable";
 
 import Sidebar from "./Sidebar.jsx";
 import Header from "./Header.jsx";
-import useLocalData from "./TambahData/useLocalData.js";
+import useSheetData from "../useSheetData.js";
 
 import "./Laporan.css";
 
@@ -150,7 +150,7 @@ const PILIHAN_PELAYANAN = [
 const PILIHAN_INSTANSI = ["Instansi 1", "Instansi 2"];
 
 export default function LaporanUnduhan({ onNavigate }) {
-  const { data: dataSheet, loading, error } = useLocalData();
+  const { data: dataSheet, loading, error } = useSheetData();
 
   const [jenisPelayanan, setJenisPelayanan] = useState("Semua");
   const [jenisInstansi, setJenisInstansi] = useState("Semua");
@@ -212,7 +212,7 @@ export default function LaporanUnduhan({ onNavigate }) {
   // Mengubah data sheet menjadi baris dengan nama kolom asli
   // (misalnya "Nama Pemohon", "Instansi 1") dari daftar detail
   const dataPelayanan = useMemo(
-    () => dataSheet.map((item) => Object.fromEntries(item.detail)),
+    () => dataSheet.map((item) => ({ ...Object.fromEntries(item.detail), files: item.files })),
     [dataSheet]
   );
 
@@ -488,7 +488,7 @@ export default function LaporanUnduhan({ onNavigate }) {
                 Unduh PDF
               </button>
               {(menuUnduh.item.files || []).map((f, i) => (
-                <a key={i} href={f.isi} download={f.nama} title={f.nama} onClick={() => setMenuUnduh(null)}>
+                <a key={i} href={f.url} target="_blank" rel="noreferrer" title={f.nama} onClick={() => setMenuUnduh(null)}>
                   <Download size={16} />
                   <span>{f.nama}</span>
                 </a>

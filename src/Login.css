@@ -1,31 +1,445 @@
-.lg-wrap { display: flex; justify-content: center; padding: 30px 4px; }
+/* =========================================================
+   LOGIN.CSS
+   1. Halaman Masuk   (.lgn-*)
+   2. Login Admin     (.lg-*)
+   3. Animasi & responsif
+   ========================================================= */
+
+/* =========================================================
+   1. HALAMAN MASUK
+   ========================================================= */
+.lgn-halaman {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100%;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  text-align: left;
+}
+
+/* ---------- Panel kiri ---------- */
+.lgn-kiri {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 48px 56px;
+  background: linear-gradient(160deg, #0b2a52 0%, #14528c 55%, #1b8fb5 100%);
+  color: #fff;
+}
+
+/* Gelembung air */
+.lgn-kiri::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -90px;
+  right: -90px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    -240px 190px 0 -115px rgba(255, 255, 255, 0.07),
+    -60px 360px 0 -125px rgba(255, 255, 255, 0.1);
+  animation: lgn-apung 7s ease-in-out infinite alternate;
+}
+
+/* Gelombang di bawah */
+.lgn-kiri::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 160px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 160' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' fill-opacity='.1' d='M0 70C150 10 300 140 600 50V160H0Z'/%3E%3Cpath fill='%237fe3ff' fill-opacity='.18' d='M0 115C180 60 380 170 600 95V160H0Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+
+.lgn-logo {
+  box-sizing: border-box;
+  width: 72px;
+  height: 72px;
+  padding: 6px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.15);
+}
+
+.lgn-kiri h1 {
+  margin: 18px 0 0;
+  color: #fff;
+  font-size: 40px;
+  letter-spacing: 2px;
+}
+
+.lgn-balai {
+  margin: 2px 0 28px;
+  color: #cfe0f3;
+  font-size: 14px;
+}
+
+.lgn-kiri h2 {
+  max-width: 420px;
+  margin: 0;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* ---------- Panel kanan ---------- */
+.lgn-kanan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  background:
+    radial-gradient(circle at 90% 10%, #cdeaf5 0, transparent 40%),
+    radial-gradient(circle at 10% 95%, #d5e2fa 0, transparent 45%),
+    #f4f8fc;
+}
+
+.lgn-kartu {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 380px;
+  padding: 30px 28px;
+  background: #fff;
+  border-top: 5px solid #1b8fb5;
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(23, 59, 104, 0.16);
+  color: #1d3557;
+  animation: lgn-muncul 0.6s ease-out both;
+}
+
+.lgn-kartu h3 {
+  margin: 0;
+  color: #1d3557;
+  font-size: 22px;
+}
+
+.lgn-sub {
+  margin: 4px 0 20px;
+  color: #6b7b92;
+  font-size: 13px;
+}
+
+/* ---------- Input ---------- */
+.lgn-kartu label {
+  margin: 12px 0 6px;
+  color: #405875;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lgn-kartu input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 12px;
+  background: #f8fbff;
+  border: 1px solid #cfdbe9;
+  border-radius: 12px;
+  color: #1d3557;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.lgn-kartu input:focus {
+  outline: none;
+  border-color: #2b6cb0;
+  box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15);
+}
+
+.lgn-sandi {
+  position: relative;
+}
+
+.lgn-sandi input {
+  padding-right: 96px;
+}
+
+.lgn-sandi button {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  color: #2b6cb0;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lgn-error {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: #fdeaea;
+  border-radius: 8px;
+  color: #b42323;
+  font-size: 13px;
+}
+
+/* ---------- Tombol masuk ---------- */
+.lgn-masuk {
+  margin-top: 20px;
+  padding: 12px;
+  background: linear-gradient(90deg, #1f5fbf, #1b8fb5);
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.lgn-masuk:hover {
+  background: linear-gradient(90deg, #17499a, #157492);
+  box-shadow: 0 8px 18px rgba(31, 95, 191, 0.3);
+  transform: translateY(-2px);
+}
+
+/* ---------- Akun percobaan ---------- */
+.lgn-uji {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 22px;
+  padding: 14px;
+  background: #f4f8fd;
+  border: 1px dashed #b9cde4;
+  border-radius: 10px;
+}
+
+.lgn-uji strong {
+  color: #173b68;
+  font-size: 12px;
+}
+
+.lgn-uji small {
+  margin-bottom: 4px;
+  color: #6b7b92;
+  font-size: 11px;
+}
+
+.lgn-uji button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid #d6e2f1;
+  border-radius: 12px;
+  color: #1d3557;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.lgn-uji button:hover {
+  background: #e8f1fc;
+  border-color: #1b8fb5;
+  transform: translateX(4px);
+}
+
+.lgn-uji code {
+  color: #405875;
+  font-size: 12px;
+}
+
+/* =========================================================
+   2. LOGIN ADMIN
+   ========================================================= */
+.lg-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  padding: 30px 4px;
+}
+
 .lg-card {
+  position: relative;
+  box-sizing: border-box;
   width: 100%;
   max-width: 400px;
+  overflow: hidden;
+  padding: 30px 28px 70px;
   background: #fff;
-  border-radius: 18px;
-  padding: 26px;
-  border-top: 5px solid #1a4d8f;
-  box-shadow: 0 8px 28px rgba(18, 53, 107, 0.08);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(18, 53, 107, 0.16);
+  animation: lg-muncul 0.6s ease-out both;
 }
-.lg-eyebrow { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #6b7a90; }
-.lg-card h2 { margin: 4px 0; font-size: 22px; color: #12356b; }
-.lg-card p { margin: 0 0 18px; color: #5b6b82; font-size: 13.5px; }
-.lg-card label { display: block; margin-bottom: 5px; font-size: 12.5px; font-weight: 600; color: #2c3e5c; }
+
+/* Garis atas */
+.lg-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, #1a4d8f, #1b8fb5, #7fe3ff);
+}
+
+/* Gelombang di bawah */
+.lg-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 56px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 56' preserveAspectRatio='none'%3E%3Cpath fill='%231b8fb5' fill-opacity='.18' d='M0 24C100 0 220 52 400 14V56H0Z'/%3E%3Cpath fill='%231a4d8f' fill-opacity='.2' d='M0 40C130 18 250 60 400 34V56H0Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+
+.lg-eyebrow {
+  color: #6b7a90;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.lg-card h2 {
+  margin: 4px 0;
+  color: #12356b;
+  font-size: 22px;
+}
+
+.lg-card p {
+  margin: 0 0 18px;
+  color: #5b6b82;
+  font-size: 13.5px;
+}
+
+.lg-card label {
+  display: block;
+  margin-bottom: 5px;
+  color: #2c3e5c;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
 .lg-card input {
+  box-sizing: border-box;
   width: 100%;
   padding: 9px 11px;
-  font: inherit;
-  font-size: 14px;
   background: #f6f8fc;
   border: 1.5px solid #d6deeb;
-  border-radius: 8px;
+  border-radius: 12px;
   outline: none;
+  font: inherit;
+  font-size: 14px;
+  transition: 0.2s;
 }
-.lg-card input:focus { background: #fff; border-color: #1a4d8f; box-shadow: 0 0 0 3px rgba(26, 77, 143, 0.15); }
-.lg-error { margin-top: 14px; padding: 10px 12px; background: #fdecec; color: #a12525; border: 1px solid #f2bcbc; border-radius: 8px; font-size: 13.5px; }
-.lg-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
-.lg-btn { padding: 9px 20px; font: inherit; font-size: 13.5px; font-weight: 600; border: 0; border-radius: 10px; cursor: pointer; }
-.lg-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.lg-btn.primary { background: #1a4d8f; color: #fff; }
-.lg-btn.ghost { background: #e8edf5; color: #2c3e5c; }
+
+.lg-card input:focus {
+  background: #fff;
+  border-color: #1a4d8f;
+  box-shadow: 0 0 0 3px rgba(26, 77, 143, 0.15);
+}
+
+.lg-error {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: #fdecec;
+  border: 1px solid #f2bcbc;
+  border-radius: 8px;
+  color: #a12525;
+  font-size: 13.5px;
+}
+
+.lg-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.lg-btn {
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.lg-btn:hover:not(:disabled) {
+  box-shadow: 0 6px 16px rgba(26, 77, 143, 0.25);
+  transform: translateY(-2px);
+}
+
+.lg-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.lg-btn.primary {
+  background: linear-gradient(90deg, #1a4d8f, #1b8fb5);
+  color: #fff;
+}
+
+.lg-btn.ghost {
+  background: #e8edf5;
+  color: #2c3e5c;
+}
+
+/* =========================================================
+   3. ANIMASI & RESPONSIF
+   ========================================================= */
+@keyframes lgn-muncul {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+@keyframes lg-muncul {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+@keyframes lgn-apung {
+  to { transform: translate(-18px, 22px); }
+}
+
+@media (max-width: 800px) {
+  .lgn-halaman { grid-template-columns: 1fr; }
+  .lgn-kiri { padding: 28px 24px; }
+  .lgn-kiri h1 { font-size: 30px; }
+  .lgn-kiri h2 { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lgn-kiri::before,
+  .lgn-kartu,
+  .lg-card { animation: none; }
+}
+
+/* ===== PANEL KIRI: LOGO DAN TEKS DI TENGAH ===== */
+.lgn-halaman .lgn-kiri {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.lgn-halaman .lgn-kiri .lgn-logo {
+  margin: 0 auto;
+}
+
+.lgn-halaman .lgn-kiri h2 {
+  max-width: 420px;
+  margin: 0 auto;
+}

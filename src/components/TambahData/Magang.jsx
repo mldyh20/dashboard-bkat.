@@ -1,23 +1,28 @@
 import React from "react";
-import FormDasar, { STATUS } from "./FormDasar.jsx";
+import FormDasar from "../FormDasar.jsx";
+import { TEMA, bagian, KOLOM_NADYNE, KOLOM_ADMIN, KOLOM_KATIM, KOLOM_STATUS } from "./kolomUmum.js";
 import "./Magang.css";
 
 const KOLOM = [
-  { nama: "Tanggal Surat Masuk", tipe: "date" },
-  { nama: "Nama Pemohon" },
-  { nama: "Instansi 1" },
-  { nama: "Jurusan Kuliah" },
-  { nama: "Waktu Mulai Magang", tipe: "date" },
-  { nama: "Waktu Selesai Magang", tipe: "date" },
-  {
-    nama: "Durasi",
-    otomatis: (n) => {
-      const hari = (new Date(n["Waktu Selesai Magang"]) - new Date(n["Waktu Mulai Magang"])) / 86400000 + 1;
-      return hari > 0 ? `${hari} hari` : "";
+  ...KOLOM_NADYNE,
+  ...KOLOM_ADMIN,
+  ...bagian("admin", [
+    { nama: "Waktu Mulai Magang", tipe: "date" },
+    { nama: "Waktu Selesai Magang", tipe: "date" },
+    {
+      nama: "Durasi",
+      otomatis: (n) => {
+        const hari = (new Date(n["Waktu Selesai Magang"]) - new Date(n["Waktu Mulai Magang"])) / 86400000 + 1;
+        return hari > 0 ? `${hari} hari` : "";
+      },
     },
-  },
-  { nama: "Tema" },
-  { nama: "Status", pilihan: STATUS },
+  ]),
+  ...KOLOM_KATIM,
+  ...bagian("pic", [
+    { nama: "Tema", pilihan: TEMA, manual: true },
+    { nama: "Deskripsi Magang", tipe: "textarea" },
+  ]),
+  ...KOLOM_STATUS,
 ];
 
 export default function Magang() {
@@ -27,6 +32,7 @@ export default function Magang() {
       className="form-magang"
       kolom={KOLOM}
       awal={{ "Jenis Pelayanan": "Kerja Praktek/Magang" }}
+      labelFile="Dokumen Pendukung (opsional, total maks. 5 MB)"
     />
   );
 }

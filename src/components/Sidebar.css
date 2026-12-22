@@ -399,3 +399,12 @@
     white-space: nowrap;
   }
 }
+
+.sidebar .sidebar-bottom button {
+  background: #2b5e95 !important;
+  color: #ffffff !important;
+}
+
+.sidebar .sidebar-bottom button:hover {
+  background: #1f4a78 !important;
+}

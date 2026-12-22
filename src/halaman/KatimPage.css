@@ -1,0 +1,250 @@
+.kt-app {
+  --biru: #0b63c9;
+  --navy: #0f3d7a;
+  --teks: #14264a;
+  --abu: #66748f;
+  --garis: #e3eaf4;
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: #f6f9fd;
+  color: var(--teks);
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  text-align: left;
+}
+.kt-app *, .kt-app *::before, .kt-app *::after { box-sizing: border-box; }
+.kt-app h1, .kt-app h2, .kt-app h3, .kt-app p { margin: 0; padding: 0; color: inherit; letter-spacing: normal; }
+.kt-app button, .kt-app select, .kt-app textarea { font: inherit; }
+.kt-app button { cursor: pointer; }
+
+/* ---------- Sidebar ---------- */
+.kt-sidebar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 176px;
+  overflow: hidden;
+  padding: 16px 8px;
+  background: linear-gradient(180deg, #154a8f 0%, var(--navy) 60%, #0c3166 100%);
+  color: #fff;
+}
+.kt-logo { padding: 0 10px 24px; }
+.kt-logo svg { display: block; margin: 0 auto 4px; }
+.kt-app .kt-logo h2 { font-size: 32px; font-weight: 800; line-height: 1.1; margin: 0 0 4px; }
+.kt-logo p { font-size: 12.5px; font-weight: 600; line-height: 1.35; }
+
+.kt-sidebar nav { display: flex; flex-direction: column; gap: 6px; position: relative; z-index: 1; }
+.kt-menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+.kt-app .kt-menu { font-size: 12.5px; }
+.kt-menu svg { flex-shrink: 0; }
+.kt-menu:hover { background: rgba(255, 255, 255, 0.1); }
+.kt-menu.aktif { background: var(--biru); }
+.kt-menu .kt-badge { margin-left: auto; }
+
+.kt-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #e5393f;
+  color: #fff;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+}
+.kt-gelombang { position: absolute; left: 0; bottom: 40px; width: 100%; height: 130px; }
+.kt-sidebar footer { position: relative; margin-top: auto; padding: 0 8px; font-size: 11.5px; line-height: 1.6; }
+
+/* ---------- Topbar ---------- */
+.kt-main { flex: 1; min-width: 0; }
+.kt-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 58px;
+  padding: 0 18px;
+  background: #fff;
+  border-bottom: 1px solid var(--garis);
+}
+.kt-topbar-kanan { display: flex; align-items: center; gap: 14px; }
+.kt-ikon-btn { position: relative; display: flex; padding: 2px; border: 0; background: none; color: var(--teks); }
+.kt-lonceng .kt-badge { position: absolute; top: -5px; right: -5px; }
+.kt-avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ---------- Konten ---------- */
+.kt-konten { padding: 14px 14px 20px; }
+.kt-app .kt-konten h1 { font-size: 18px; font-weight: 800; line-height: 1.3; margin: 0; }
+.kt-subjudul { font-size: 13.5px; }
+
+.kt-banner {
+  position: relative;
+  overflow: hidden;
+  min-height: 74px;
+  margin: 14px 0 12px;
+  border-radius: 8px;
+  background: linear-gradient(100deg, #e4f0fd, #cfe3f8);
+}
+.kt-banner-gambar { position: absolute; right: 0; bottom: 0; width: 60%; height: 100%; object-fit: cover; }
+.kt-banner-teks { position: relative; padding: 17px 14px; }
+.kt-app .kt-banner h3 { font-size: 15px; font-weight: 700; margin: 0 0 4px; }
+.kt-banner p { font-size: 12.5px; }
+
+.kt-card {
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(20, 60, 120, 0.05);
+}
+.kt-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.kt-stat { padding: 12px 14px; }
+.kt-stat-ikon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+}
+.kt-stat-ikon.oranye { color: #f08a24; background: #fff2e3; }
+.kt-stat-ikon.biru { color: #1673d8; background: #e6f1fd; }
+.kt-stat-ikon.ungu { color: #6a48d7; background: #efeafd; }
+.kt-stat p { font-size: 12px; font-weight: 600; }
+.kt-stat strong { display: block; margin: 2px 0; font-size: 24px; font-weight: 800; line-height: 1.2; }
+.kt-stat small { font-size: 11.5px; color: var(--abu); }
+.kt-stat small b { color: #1c9b5b; }
+
+.kt-panel { margin-top: 12px; padding: 12px 10px; }
+.kt-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.kt-app .kt-panel h3 { font-size: 13.5px; font-weight: 700; margin: 0; }
+.kt-panel-head a { color: var(--biru); font-size: 12px; font-weight: 700; text-decoration: none; }
+
+/* ---------- Tabel ---------- */
+.kt-tabel-wrap { overflow-x: auto; }
+.kt-tabel { width: 100%; margin: 0; border-collapse: collapse; font-size: 11.5px; }
+.kt-tabel th { padding: 9px 6px; background: #eef4fc; text-align: left; font-weight: 700; white-space: nowrap; }
+.kt-tabel td { padding: 8px 6px; border-bottom: 1px solid var(--garis); vertical-align: middle; }
+.kt-tabel tbody tr:last-child td { border-bottom: 0; }
+.kt-tabel tr.dipilih td { background: #f0f7ff; }
+.kt-potong {
+  display: -webkit-box;
+  max-width: 110px;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ---------- Tombol ---------- */
+.kt-btn { padding: 8px 16px; border: 1px solid transparent; border-radius: 6px; font-weight: 700; }
+.kt-app .kt-btn { font-size: 12px; line-height: 1.3; }
+.kt-btn.utama { background: var(--biru); color: #fff; }
+.kt-btn.utama:hover { background: #0952a8; }
+.kt-btn.garis { min-width: 70px; background: #fff; border-color: #c8d5e8; color: var(--abu); }
+.kt-tabel .kt-btn { min-width: 76px; padding: 4px 10px; }
+
+/* ---------- Form ---------- */
+.kt-form {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 8px 10px;
+}
+.kt-form h3 { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; }
+.kt-form-ikon { display: flex; color: var(--navy); }
+.kt-form label { margin: 0; font-size: 11.5px; font-weight: 600; }
+.kt-form select, .kt-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid #cdd9ea;
+  border-radius: 6px;
+  background-color: #fff;
+  color: var(--teks);
+}
+.kt-app .kt-form select, .kt-app .kt-form textarea { font-size: 12px; }
+.kt-form textarea { resize: vertical; }
+.kt-form-aksi { grid-column: 1 / -1; display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+.kt-form-aksi span { margin-right: auto; font-size: 11.5px; color: var(--abu); }
+
+.kt-app button:focus-visible, .kt-app select:focus-visible, .kt-app textarea:focus-visible {
+  outline: 2px solid #5aa9ff;
+  outline-offset: 2px;
+}
+
+/* ---------- Layar kecil ---------- */
+@media (max-width: 560px) {
+  .kt-sidebar { flex-basis: 60px; padding: 12px 6px; }
+  .kt-logo { padding: 0 0 16px; }
+  .kt-logo svg { width: 32px; height: 40px; }
+  .kt-logo h2, .kt-logo p, .kt-menu span, .kt-sidebar footer { display: none; }
+  .kt-menu { justify-content: center; }
+  .kt-menu .kt-badge { position: absolute; margin: -20px 0 0 22px; }
+  .kt-stats { grid-template-columns: 1fr; }
+  .kt-form { grid-template-columns: 1fr; }
+  .kt-form-aksi { flex-wrap: wrap; }
+}
+
+/* ---------- Skala ringkas sesuai mockup ---------- */
+@media (min-width: 561px) and (max-width: 900px) {
+  .kt-sidebar { flex-basis: 126px; padding: 8px 5px; }
+  .kt-logo { padding: 0 8px 16px; }
+  .kt-logo svg { width: 36px; height: 44px; }
+  .kt-app .kt-logo h2 { font-size: 23px; }
+  .kt-logo p { font-size: 9.5px; }
+  .kt-app .kt-menu { gap: 6px; padding: 8px 5px; font-size: 9.5px; }
+  .kt-menu svg { width: 15px; height: 15px; }
+  .kt-badge { min-width: 14px; height: 14px; font-size: 9px; }
+  .kt-sidebar footer { font-size: 9px; }
+  .kt-topbar { height: 42px; padding: 0 12px; }
+  .kt-konten { padding: 10px 12px 8px; }
+  .kt-app .kt-konten h1 { font-size: 14px; }
+  .kt-subjudul { font-size: 11.5px; }
+  .kt-banner { min-height: 62px; margin: 10px 0; }
+  .kt-banner-teks { padding: 13px 12px; }
+  .kt-app .kt-banner h3 { font-size: 12.5px; }
+  .kt-banner p { font-size: 10px; }
+  .kt-stat { padding: 10px 12px; }
+  .kt-stat-ikon { width: 26px; height: 26px; margin-bottom: 4px; }
+  .kt-stat-ikon svg { width: 19px; height: 19px; }
+  .kt-stat p { font-size: 10px; white-space: nowrap; }
+  .kt-stat strong { font-size: 19px; }
+  .kt-stat small { font-size: 9.5px; }
+  .kt-panel { margin-top: 10px; padding: 10px 8px; }
+  .kt-panel-head { margin-bottom: 7px; }
+  .kt-app .kt-panel h3 { font-size: 11px; }
+  .kt-panel-head a { font-size: 10px; }
+  .kt-tabel { font-size: 9.5px; }
+  .kt-tabel th, .kt-tabel td { padding: 6px 4px; }
+  .kt-potong { max-width: 82px; }
+  .kt-app .kt-btn { padding: 5px 12px; font-size: 10px; }
+  .kt-app .kt-tabel .kt-btn { min-width: 62px; padding: 3px 6px; }
+  .kt-form { grid-template-columns: 90px 1fr; gap: 6px 8px; }
+  .kt-form label { font-size: 9.5px; }
+  .kt-app .kt-form select, .kt-app .kt-form textarea { padding: 5px 8px; font-size: 10px; }
+  .kt-app .kt-form textarea { resize: none; }
+  .kt-form-aksi span { font-size: 9.5px; }
+}

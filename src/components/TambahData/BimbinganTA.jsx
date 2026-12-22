@@ -1,18 +1,19 @@
 import React from "react";
-import FormDasar, { JENIS_INSTANSI, VIA, STATUS } from "./FormDasar.jsx";
-import "./BimbinganTA.css";
+import FormDasar from "../FormDasar.jsx";
+import { TEMA, bagian, KOLOM_NADYNE, KOLOM_ADMIN, KOLOM_KATIM, KOLOM_STATUS } from "./kolomUmum.js";
 
 const KOLOM = [
-  { nama: "Tanggal Surat Masuk", tipe: "date" },
-  { nama: "Nama Pemohon" },
-  { nama: "Instansi 1" },
-  { nama: "Instansi 2", opsional: true },
-  { nama: "Jenis Instansi", pilihan: JENIS_INSTANSI },
-  { nama: "Menghubungi via", pilihan: VIA },
-  { nama: "No. Telp/Email" },
-  { nama: "Keperluan", tipe: "textarea" },
-  { nama: "Jenis Pelayanan" },
-  { nama: "Status", pilihan: STATUS },
+  ...KOLOM_NADYNE,
+  ...KOLOM_ADMIN,
+  ...KOLOM_KATIM,
+  ...bagian("pic", [
+    { nama: "Tema", pilihan: TEMA, manual: true },
+    { nama: "Judul Tugas Akhir" },
+    { nama: "Jenis Tugas Akhir", pilihan: ["Skripsi", "Disertasi"] },
+    { nama: "Link Data", tipe: "url", opsional: true },
+    { nama: "Link Upload Tugas Akhir", tipe: "url", opsional: true },
+  ]),
+  ...KOLOM_STATUS,
 ];
 
 export default function BimbinganTA() {

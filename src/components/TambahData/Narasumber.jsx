@@ -1,18 +1,18 @@
 import React from "react";
-import FormDasar, { JENIS_INSTANSI, VIA, STATUS } from "./FormDasar.jsx";
+import FormDasar from "../FormDasar.jsx";
+import { TEMA, bagian, KOLOM_NADYNE, KOLOM_ADMIN, KOLOM_KATIM, KOLOM_STATUS } from "./kolomUmum.js";
 import "./Narasumber.css";
 
 const KOLOM = [
-  { nama: "Tanggal Surat Masuk", tipe: "date" },
-  { nama: "Nama Pemohon" },
-  { nama: "Instansi 1" },
-  { nama: "Instansi 2", opsional: true },
-  { nama: "Jenis Instansi", pilihan: JENIS_INSTANSI },
-  { nama: "Menghubungi via", pilihan: VIA },
-  { nama: "Keperluan", tipe: "textarea" },
-  { nama: "Jenis Pelayanan" },
-  { nama: "Penanggung Jawab" },
-  { nama: "Status", pilihan: STATUS },
+  ...KOLOM_NADYNE,
+  ...KOLOM_ADMIN,
+  ...KOLOM_KATIM,
+  ...bagian("pic", [
+    { nama: "Tema", pilihan: TEMA, manual: true },
+    { nama: "Catatan Diskusi", tipe: "textarea" },
+    { nama: "Teks Pendukung", tipe: "textarea", opsional: true },
+  ]),
+  ...KOLOM_STATUS,
 ];
 
 export default function Narasumber() {
@@ -22,6 +22,7 @@ export default function Narasumber() {
       className="form-narasumber"
       kolom={KOLOM}
       awal={{ "Jenis Pelayanan": "Narasumber" }}
+      labelFile="Dokumen Pendukung (opsional, total maks. 5 MB)"
     />
   );
 }

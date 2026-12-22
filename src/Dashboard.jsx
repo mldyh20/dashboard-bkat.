@@ -14,7 +14,7 @@ const OPSI_JENIS_INSTANSI = [
   "Akademisi",
   "Kementerian/Lembaga",
   "Swasta",
-  "Pemerintahan Daerah",
+  "Pemerintah Daerah",
   "Organisasi Keprofesian",
 ];
 
