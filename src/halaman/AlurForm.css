@@ -1,0 +1,91 @@
+.af-halaman {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  text-align: left;
+  color: #1d3557;
+}
+.af-halaman h1 { margin: 0; font-size: 22px; }
+.af-sub { margin: -8px 0 4px; color: #6b7b92; font-size: 13px; }
+
+.af-kartu {
+  padding: 18px 20px;
+  border: 1px solid #e3eaf3;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(23, 59, 104, 0.05);
+}
+.af-kartu h3 { margin: 0 0 12px; font-size: 15px; }
+.af-kartu h4 { margin: 18px 0 10px; font-size: 14px; color: #2b6cb0; }
+
+.af-tabel-wrap { overflow-x: auto; }
+.af-tabel { width: 100%; border-collapse: collapse; font-size: 13px; }
+.af-tabel th {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e3eaf3;
+  color: #6b7b92;
+  font-size: 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+.af-tabel td { padding: 12px; border-bottom: 1px solid #eef2f7; vertical-align: middle; }
+.af-tabel td strong { display: block; }
+.af-tabel td small { display: block; color: #8a9ab0; font-size: 11px; }
+.af-tabel tr.dipilih { background: #f0f6fd; }
+.af-kosong { text-align: center; color: #8a9ab0; padding: 26px 12px !important; }
+
+.af-btn {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.af-btn.utama { background: #1f5fbf; color: #fff; }
+.af-btn.utama:hover { background: #17499a; }
+.af-btn.garis { background: #fff; color: #1d3557; border: 1px solid #cfdbe9; }
+
+.af-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+.af-field { display: flex; flex-direction: column; gap: 6px; }
+.af-field.penuh { grid-column: 1 / -1; }
+.af-field label { font-size: 12.5px; font-weight: 600; color: #405875; }
+.af-req { color: #d33; }
+.af-field input,
+.af-field select,
+.af-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #cfdbe9;
+  border-radius: 8px;
+  background: #f8fbff;
+  font: inherit;
+  font-size: 14px;
+}
+.af-field input[readonly] { background: #eef2f7; color: #5b6b82; }
+.af-field input:focus,
+.af-field select:focus,
+.af-field textarea:focus {
+  outline: none;
+  border-color: #2b6cb0;
+  box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15);
+}
+
+.af-aksi {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+.af-aksi span { margin-right: auto; color: #1f9a68; font-size: 12.5px; }
+
+@media (max-width: 800px) {
+  .af-grid { grid-template-columns: 1fr; }
+}

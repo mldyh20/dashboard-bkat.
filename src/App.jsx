@@ -1,23 +1,17 @@
 import React, { useState } from "react";
 import Dashboard from "./Dashboard.jsx";
-import NotifikasiAdmin from "./NotifikasiAdmin.jsx";
 import Tambahdata from "./components/TambahData/TambahData.jsx";
 import DataPelayanan from "./components/DataPelayanan.jsx";
 import Laporan from "./components/Laporan.jsx";
 import Sidebar from "./components/Sidebar.jsx";
 import Katim from "./halaman/KatimPage.jsx";
-import Pic from "./halaman/Pic.jsx";
+import NotifikasiAdmin from "./halaman/NotifikasiAdmin.jsx";
+import NotifikasiKatim from "./halaman/NotifikasiKatim.jsx";
+import NotifikasiPic from "./halaman/NotifikasiPic.jsx";
+import SimulasiNadyne from "./halaman/SimulasiNadyne.jsx";
 import Masuk from "./Login.jsx";
-import NotifikasiKatim from "./NotifikasiKatim.jsx";
 import { PeranContext } from "./PeranContext.js";
-
-
-const BADGE_CONTOH = {
-  admin: { notifikasi: 2 },
-  super_admin: { notifikasi: 2 },
-  katim: { penugasan: 5, notifikasi: 2 },
-  pic: { penugasan: 3, notifikasi: 1 },
-};
+import { usePermintaan } from "./penyimpananLokal.js";
 
 // Halaman yang belum dibuat
 function Segera({ judul }) {
@@ -39,9 +33,15 @@ const JUDUL = {
   penugasan: "Penugasan",
 };
 
+const samaNama = (a, b) =>
+  String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
+
 export default function App() {
   const [page, setPage] = useState("dashboard");
   const [jenis, setJenis] = useState("Semua");
+
+  // Data alur Nadyne -> Admin -> Katim -> PIC (hook harus dipanggil sebelum return)
+  const permintaan = usePermintaan();
 
   // Akun yang sedang login (null = belum login)
   const [akun, setAkun] = useState(() => {
@@ -69,7 +69,23 @@ export default function App() {
 
   const peran = akun.peran;
   const adaAdmin = peran === "admin" || peran === "super_admin";
-  const badge = BADGE_CONTOH[peran] || {};
+
+  // ===== Angka merah di sidebar, dihitung dari data alur =====
+  const hitung = (...status) => permintaan.filter((p) => status.includes(p.status)).length;
+  const tugasPic = permintaan.filter(
+    (p) => samaNama(p.pic, akun.nama) && (p.status === "Ditugaskan" || p.status === "Perlu Perbaikan")
+  ).length;
+
+  const BADGE = {
+    admin: { notifikasi: hitung("Permintaan Masuk") },
+    super_admin: { notifikasi: hitung("Permintaan Masuk") },
+    katim: {
+      penugasan: hitung("Menunggu Disposisi"),
+      notifikasi: hitung("Menunggu Disposisi", "Menunggu Review"),
+    },
+    pic: { penugasan: tugasPic, notifikasi: tugasPic },
+  };
+  const badge = BADGE[peran] || {};
 
   function navigate(halaman, jenisBaru = "Semua") {
     setPage(halaman);
@@ -86,19 +102,21 @@ export default function App() {
     );
   }
 
-    let isi;
+  let isi;
 
   if (page === "dashboard") {
-    // Dashboard sama untuk semua akun 
+    // Dashboard sama untuk semua akun
     isi = <Dashboard onNavigate={navigate} />;
   } else if (page === "penugasan" && peran === "katim") {
     isi = dalamLayout(<Katim onNavigate={navigate} />);
-  } else if (page === "notifikasi" && peran === "pic") {
-    isi = dalamLayout(<Pic akun={akun} onNavigate={navigate} />);
+  } else if ((page === "notifikasi" || page === "penugasan") && peran === "pic") {
+    isi = dalamLayout(<NotifikasiPic akun={akun} />);
   } else if (page === "notifikasi" && adaAdmin) {
     isi = dalamLayout(<NotifikasiAdmin onNavigate={navigate} />);
   } else if (page === "notifikasi" && peran === "katim") {
-    isi = dalamLayout(<NotifikasiKatim />);
+    isi = dalamLayout(<NotifikasiKatim onNavigate={navigate} />);
+  } else if (page === "nadyne" && adaAdmin) {
+    isi = dalamLayout(<SimulasiNadyne />);
   } else if (page === "tambah") {
     isi = <Tambahdata onNavigate={navigate} />;
   } else if (page === "layanan") {

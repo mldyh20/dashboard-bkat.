@@ -23,6 +23,18 @@ function simpan(daftar) {
   window.dispatchEvent(new Event(KEJADIAN)); // memberi tahu tab yang sama
 }
 
+// Dipanggil saat Nadyne mengirim data awal: masuk ke daftar Admin
+export function terimaDariNadyne(data) {
+  const baru = {
+    id: "LOKAL-" + Date.now(),
+    status: "Permintaan Masuk",
+    dikirimPada: new Date().toISOString(),
+    ...data,
+  };
+  simpan([baru, ...bacaPermintaan()]);
+  return baru;
+}
+
 // Dipanggil Admin saat menekan Simpan: permintaan masuk ke daftar Katim
 export function kirimKeKatim(data) {
   const baru = {

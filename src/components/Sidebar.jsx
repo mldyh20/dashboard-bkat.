@@ -56,6 +56,7 @@ function ikonDari(nama) {
 // dan sebagai kunci badge (angka merah). "ikon" = nama file gambar di src/assets/icons.
 const MENU_ADMIN = [
   { halaman: "dashboard", label: "Dashboard", ikon: ["dashboard"] },
+  { halaman: "nadyne", label: "Simulasi Nadyne", ikon: ["notifikasi", "notif"] }, // baru
   { halaman: "tambah", label: "Tambah Data", ikon: ["tambah", "tambah-data"] },
   { halaman: "layanan", label: "Data Pelayanan", ikon: ["layanan", "data", "data-pelayanan"], submenu: true },
   { halaman: "notifikasi", label: "Notifikasi", ikon: ["notifikasi", "notif", "notification"] },
