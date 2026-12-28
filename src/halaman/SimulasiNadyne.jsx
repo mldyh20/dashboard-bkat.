@@ -4,7 +4,13 @@ import "./AlurForm.css";
 
 // Halaman ini berperan sebagai aplikasi Nadyne selama percobaan:
 // mengirim data awal yang nanti muncul di Notifikasi Admin.
-const JENIS_PELAYANAN = ["Permintaan Data", "Kerja Praktek/Magang", "Narasumber", "Bimbingan Tugas Akhir"];
+const JENIS_PELAYANAN = [
+  "Permintaan Data",
+  "Kerja Praktek/Magang",
+  "Bimbingan Teknis Tugas Akhir",
+  "Narasumber",
+  "Permintaan Laboratorium",
+];
 const JENIS_PEMOHON = ["Akademisi", "Kementerian/Lembaga", "Swasta", "Pemerintahan Daerah", "Organisasi Keprofesian"];
 
 const AWAL = {
@@ -12,6 +18,7 @@ const AWAL = {
   noSurat: "",
   jenisPelayanan: JENIS_PELAYANAN[0],
   nama: "",
+  instansi: "",
   jenisPemohon: JENIS_PEMOHON[0],
   perihal: "",
   suratPerintah: "",
@@ -36,6 +43,7 @@ export default function SimulasiNadyne() {
       noSurat: form.noSurat.trim(),
       jenisPelayanan: form.jenisPelayanan,
       nama: form.nama.trim(),
+      instansi: form.instansi.trim(),
       jenisPemohon: form.jenisPemohon,
       perihal: form.perihal.trim(),
       keperluan: form.perihal.trim(), // dipakai tabel Katim
@@ -69,6 +77,16 @@ export default function SimulasiNadyne() {
           <div className="af-field">
             <label>Nama Pemohon <span className="af-req">*</span></label>
             <input name="nama" value={form.nama} onChange={ubah} required />
+          </div>
+          <div className="af-field">
+            <label>Instansi <span className="af-req">*</span></label>
+            <input
+              name="instansi"
+              value={form.instansi}
+              onChange={ubah}
+              placeholder="mis. Universitas Pertamina"
+              required
+            />
           </div>
           <div className="af-field">
             <label>Jenis Pemohon <span className="af-req">*</span></label>
