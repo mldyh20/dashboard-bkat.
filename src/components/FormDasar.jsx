@@ -164,7 +164,10 @@ export default function FormDasar({
   const [kirim, setKirim] = useState(false);
   const [versi, setVersi] = useState(0);
 
-  const tampil = bagianAktif ? kolom.filter((k) => bagianAktif.includes(k.bagian)) : kolom;
+  // saat tambah data baru, bagian Katim dan PIC disembunyikan
+  const tampil = bagianAktif
+    ? kolom.filter((k) => bagianAktif.includes(k.bagian))
+    : kolom.filter((k) => edit || !["katim", "pic"].includes(k.bagian));
 
   const ubah = (nama, isi) => setNilai((lama) => ({ ...lama, [nama]: isi }));
 

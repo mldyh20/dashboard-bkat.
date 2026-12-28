@@ -18,6 +18,27 @@ const MENU = [
   { judul: "Permintaan Laboratorium", info: "Permohonan layanan laboratorium", Ikon: FlaskConical, warna: "#b0413e", Form: Laboratorium },
 ];
 
+function GambarGedung() {
+  return (
+    <svg className="tambah-sapaan-gambar" viewBox="0 0 260 90" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+      <path d="M0 90 L60 32 L95 62 L135 22 L210 90 Z" fill="#c3d9f5" />
+      <rect x="102" y="28" width="142" height="62" fill="#f4f8fd" />
+      <path d="M96 28 L173 5 L250 28 L250 33 L173 11 L96 33 Z" fill="#6b85a8" />
+      {[36, 52, 68].map((y) =>
+        [112, 128, 144, 160, 176, 192, 208, 224].map((x) => (
+          <rect key={`${x}-${y}`} x={x} y={y} width="9" height="9" fill="#5f86b5" />
+        ))
+      )}
+      <g fill="#5f9e77">
+        <circle cx="96" cy="88" r="10" />
+        <circle cx="110" cy="89" r="8" />
+        <circle cx="238" cy="88" r="9" />
+        <circle cx="251" cy="88" r="11" />
+      </g>
+    </svg>
+  );
+}
+
 export default function TambahData({ onNavigate }) {
   const [pilihan, setPilihan] = useState(null);
   const Form = pilihan === null ? null : MENU[pilihan].Form;
@@ -59,13 +80,18 @@ export default function TambahData({ onNavigate }) {
                 transition={{ duration: 0.2 }}
                 style={{ display: "flex", flexDirection: "column", gap: "20px" }}
               >
-                <motion.h2
+                <motion.div
+                  className="tambah-sapaan"
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3 }}
                 >
-                  Pilih jenis data yang ingin ditambahkan
-                </motion.h2>
+                  <div className="tambah-sapaan-teks">
+                    <h2>Selamat datang, Admin 👋</h2>
+                    <p>Silakan pilih jenis pelayanan di bawah ini.</p>
+                  </div>
+                  <GambarGedung />
+                </motion.div>
 
                 <div className="tambah-grid">
                   {MENU.map(({ judul, info, Ikon, warna }, i) => (

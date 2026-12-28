@@ -71,10 +71,8 @@ const MENU_KATIM = [
 
 const MENU_PIC = [
   { halaman: "dashboard", label: "Dashboard", ikon: ["dashboard"] },
-  { halaman: "penugasan", label: "Penugasan", ikon: ["penugasan"] },
-  { halaman: "monitoring", label: "Monitoring", ikon: ["monitoring"] },
   { halaman: "notifikasi", label: "Notifikasi", ikon: ["notifikasi", "notif", "notification"] },
-  { halaman: "history", label: "history", ikon: ["history"] },
+  { halaman: "history", label: "Histori", ikon: ["history"] },
 ];
 
 const MENU_PER_PERAN = {

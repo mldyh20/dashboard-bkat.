@@ -3,15 +3,18 @@ import FormDasar from "../FormDasar.jsx";
 import { TEMA, bagian, KOLOM_NADYNE, KOLOM_ADMIN, KOLOM_KATIM, KOLOM_STATUS } from "./kolomUmum.js";
 import "./Narasumber.css";
 
+// Isian PIC (hanya tampil di halaman PIC)
+export const KOLOM_PIC_NARASUMBER = bagian("pic", [
+  { nama: "Tema", pilihan: TEMA, manual: true },
+  { nama: "Catatan Diskusi", tipe: "textarea" },
+  { nama: "Teks Pendukung", tipe: "textarea", opsional: true },
+]);
+
 const KOLOM = [
   ...KOLOM_NADYNE,
   ...KOLOM_ADMIN,
   ...KOLOM_KATIM,
-  ...bagian("pic", [
-    { nama: "Tema", pilihan: TEMA, manual: true },
-    { nama: "Catatan Diskusi", tipe: "textarea" },
-    { nama: "Teks Pendukung", tipe: "textarea", opsional: true },
-  ]),
+  ...KOLOM_PIC_NARASUMBER,
   ...KOLOM_STATUS,
 ];
 

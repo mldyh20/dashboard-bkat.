@@ -8,6 +8,7 @@ import Sidebar from "./components/Sidebar.jsx";
 import Katim from "./halaman/KatimPage.jsx";
 import Pic from "./halaman/Pic.jsx";
 import Masuk from "./Login.jsx";
+import NotifikasiKatim from "./NotifikasiKatim.jsx";
 import { PeranContext } from "./PeranContext.js";
 
 
@@ -85,17 +86,19 @@ export default function App() {
     );
   }
 
-  let isi;
+    let isi;
 
   if (page === "dashboard") {
-    // Dashboard sama untuk semua akun
+    // Dashboard sama untuk semua akun 
     isi = <Dashboard onNavigate={navigate} />;
   } else if (page === "penugasan" && peran === "katim") {
     isi = dalamLayout(<Katim onNavigate={navigate} />);
-  } else if (page === "penugasan" && peran === "pic") {
+  } else if (page === "notifikasi" && peran === "pic") {
     isi = dalamLayout(<Pic akun={akun} onNavigate={navigate} />);
   } else if (page === "notifikasi" && adaAdmin) {
     isi = dalamLayout(<NotifikasiAdmin onNavigate={navigate} />);
+  } else if (page === "notifikasi" && peran === "katim") {
+    isi = dalamLayout(<NotifikasiKatim />);
   } else if (page === "tambah") {
     isi = <Tambahdata onNavigate={navigate} />;
   } else if (page === "layanan") {
