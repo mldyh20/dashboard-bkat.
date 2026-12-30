@@ -1,0 +1,415 @@
+
+/* HALAMAN NOTIFIKASI KATIM */
+
+.nk-halaman {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* HEADER */
+
+.nk-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5eaf2;
+}
+
+.nk-page-header h1 {
+  margin: 7px 0;
+  color: #183153;
+}
+
+.nk-label {
+  color: #5275ad;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nk-total {
+  min-width: 150px;
+  padding: 15px;
+  text-align: center;
+  border: 1px solid #dce6f4;
+  border-radius: 12px;
+  background: #f5f8fd;
+}
+
+.nk-total strong {
+  display: block;
+  color: #315fb8;
+  font-size: 26px;
+}
+
+.nk-total span {
+  color: #687994;
+  font-size: 12px;
+}
+
+/* SECTION */
+
+.nk-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.nk-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.nk-section-title h2 {
+  margin: 0 0 5px;
+  color: #183153;
+  font-size: 18px;
+}
+
+.nk-section-title p {
+  margin: 0;
+  color: #71809a;
+  font-size: 13px;
+}
+
+.nk-count {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #f0f5fd;
+  color: #315fb8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* DAFTAR HASIL PIC */
+
+.nk-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.nk-review-card {
+  padding: 22px;
+  border: 1px solid #dfe7f1;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(30, 55, 90, 0.04);
+}
+
+.nk-review-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.nk-review-header h3 {
+  margin: 6px 0;
+  color: #1b3152;
+  font-size: 17px;
+}
+
+.nk-nomor {
+  margin: 0;
+  color: #71809a;
+  font-size: 13px;
+}
+
+.nk-status {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #fff5df;
+  color: #98620b;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* INFORMASI PERMINTAAN */
+
+.nk-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.nk-info-item {
+  padding: 13px 15px;
+  border: 1px solid #e6ecf4;
+  border-radius: 9px;
+  background: #f8fafd;
+  min-width: 0;
+}
+
+.nk-info-item span {
+  display: block;
+  margin-bottom: 6px;
+  color: #78869b;
+  font-size: 11px;
+}
+
+.nk-info-item strong {
+  display: block;
+  color: #263d5d;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* RINCIAN HASIL PEKERJAAN */
+
+.nk-detail-section {
+  margin-top: 8px;
+}
+
+.nk-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.nk-section-heading h4 {
+  margin: 0;
+  color: #263d5d;
+  font-size: 14px;
+}
+
+.nk-section-heading span {
+  color: #8390a3;
+  font-size: 11px;
+}
+
+.nk-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.nk-detail-item {
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #e5ebf3;
+  border-radius: 9px;
+  background: #fbfcfe;
+}
+
+.nk-detail-item span {
+  display: block;
+  margin-bottom: 6px;
+  color: #75839a;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.nk-detail-item p {
+  margin: 0;
+  color: #263b59;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.nk-empty-detail {
+  padding: 18px;
+  border: 1px dashed #d5dfec;
+  border-radius: 9px;
+  background: #f9fbfe;
+  color: #71809a;
+  font-size: 13px;
+}
+
+/* CATATAN REVIEW */
+
+.nk-review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.nk-review-form label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  color: #263d5d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nk-review-form label small {
+  color: #8792a4;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.nk-review-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 80px;
+  padding: 12px;
+  resize: vertical;
+  border: 1px solid #d8e1ed;
+  border-radius: 9px;
+  outline: none;
+  color: #263b59;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.nk-review-form textarea:focus {
+  border-color: #6c91ce;
+  box-shadow: 0 0 0 3px rgba(80, 125, 194, 0.12);
+}
+
+.nk-review-form textarea::placeholder {
+  color: #a0aaba;
+}
+
+.nk-error {
+  margin: 0;
+  color: #c62828;
+  font-size: 12px;
+}
+
+/* TOMBOL REVIEW */
+
+.nk-review-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 17px;
+  padding-top: 16px;
+  border-top: 1px solid #edf1f6;
+}
+
+.nk-review-actions > p {
+  margin: 0;
+  color: #8290a3;
+  font-size: 11px;
+}
+
+.nk-button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.nk-btn {
+  min-height: 38px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  transition: 0.2s;
+}
+
+.nk-btn-revisi {
+  border: 1px solid #cbd7e7;
+  background: #fff;
+  color: #425a7b;
+}
+
+.nk-btn-revisi:hover {
+  background: #f3f6fa;
+}
+
+.nk-btn-setuju {
+  border: 1px solid #315fb8;
+  background: #315fb8;
+  color: #fff;
+}
+
+.nk-btn-setuju:hover {
+  background: #264f9f;
+}
+
+/* KOSONG */
+
+.nk-empty-state {
+  padding: 28px 20px;
+  border: 1px dashed #d5dfec;
+  border-radius: 12px;
+  background: #f9fbfe;
+  text-align: center;
+}
+
+.nk-empty-state strong {
+  color: #344b6b;
+  font-size: 14px;
+}
+
+.nk-empty-state p {
+  margin: 7px 0 0;
+  color: #71809a;
+  font-size: 12px;
+}
+
+/* DISPOSISI */
+
+.nk-disposisi {
+  padding: 20px;
+}
+
+.nk-disposisi .nk-section-title {
+  margin-bottom: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+  .nk-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nk-review-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .nk-review-actions > p {
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 560px) {
+  .nk-review-card {
+    padding: 15px;
+  }
+
+  .nk-section-title,
+  .nk-review-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nk-info-grid,
+  .nk-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nk-button-group {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .nk-btn {
+    width: 100%;
+  }
+}

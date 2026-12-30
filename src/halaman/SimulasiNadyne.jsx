@@ -52,14 +52,14 @@ export default function SimulasiNadyne() {
     setForm(AWAL);
     setPesan("Terkirim ke Admin. Cek menu Notifikasi di akun Admin.");
   }
-
+ 
   return (
     <div className="af-halaman">
       <h1>Simulasi Nadyne</h1>
       <p className="af-sub">Mengirim data awal permohonan, seperti yang nanti dikirim aplikasi Nadyne.</p>
 
       <form className="af-kartu" onSubmit={kirim}>
-        <div className="af-grid">
+        <div className="af-grid"> 
           <div className="af-field">
             <label>Tanggal Surat <span className="af-req">*</span></label>
             <input type="date" name="tanggal" value={form.tanggal} onChange={ubah} required />

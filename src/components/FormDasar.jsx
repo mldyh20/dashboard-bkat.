@@ -167,7 +167,7 @@ export default function FormDasar({
   // saat tambah data baru, bagian Katim dan PIC disembunyikan
   const tampil = bagianAktif
     ? kolom.filter((k) => bagianAktif.includes(k.bagian))
-    : kolom.filter((k) => edit || !["katim", "pic"].includes(k.bagian));
+      : kolom.filter((k) => edit || !["nadyne", "katim", "pic"].includes(k.bagian));
 
   const ubah = (nama, isi) => setNilai((lama) => ({ ...lama, [nama]: isi }));
 

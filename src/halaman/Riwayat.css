@@ -1,0 +1,65 @@
+/* =====================
+   JUDUL HALAMAN
+===================== */
+.rw h1 {
+  margin: 0;
+  color: #14294a;
+  font-size: 22px;
+}
+
+.rw-sub {
+  margin: 6px 0 18px;
+  color: #7b899d;
+  font-size: 13px;
+}
+
+/* =====================
+   KARTU
+===================== */
+.rw-kartu {
+  overflow-x: auto;
+  padding: 18px 22px;
+  background: #ffffff;
+  border: 1px solid #dce5f0;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(28, 55, 90, 0.06);
+}
+
+/* =====================
+   TABEL
+===================== */
+.rw-tabel {
+  width: 100%;
+  border-collapse: collapse;
+  color: #26364b;
+  font-size: 13px;
+}
+
+.rw-tabel th,
+.rw-tabel td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e8eef6;
+}
+
+.rw-tabel th {
+  color: #6b7a90;
+}
+
+.rw-tabel .rw-kosong {
+  padding: 30px;
+  color: #8a9bb0;
+  text-align: center;
+}
+
+/* =====================
+   LABEL STATUS
+===================== */
+.rw-status {
+  display: inline-block;
+  padding: 4px 10px;
+  color: #1f4a82;
+  font-weight: 600;
+  background: #e3eefb;
+  border-radius: 999px;
+}

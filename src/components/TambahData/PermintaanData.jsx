@@ -47,7 +47,7 @@ export const KOLOM_PIC_PERMINTAAN = bagian("pic", [
   { nama: "Link Dokumen", tipe: "url", opsional: true },
 ]);
 
-// Dipakai juga oleh Laboratorium.jsx (isi form sama)
+// Dipakai juga oleh Laboratorium.jsx
 export const KOLOM_PERMINTAAN = [
   ...KOLOM_NADYNE,
   ...KOLOM_ADMIN,

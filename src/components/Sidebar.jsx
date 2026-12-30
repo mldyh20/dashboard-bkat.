@@ -7,10 +7,10 @@ import icDownload from "../assets/icons/download.png";
 import iconRiwayat from "../assets/icons/history.png";
 import iconPenugasan from "../assets/icons/user.png";
 // ===== PENGATURAN TAMPILAN: ubah di sini =====
-const WARNA_KELUAR = "#c62828";      // warna tombol Keluar
-const UKURAN_IKON = 16;              // ukuran ikon menu (piksel)
-const WARNA_IKON = "#d8e4f2";        // warna ikon menu
-const WARNA_IKON_AKTIF = "#ffffff";  // warna ikon saat menu aktif
+const WARNA_KELUAR = "#c62828";      
+const UKURAN_IKON = 16;              
+const WARNA_IKON = "#d8e4f2";        
+const WARNA_IKON_AKTIF = "#ffffff";  
 
 // Memuat semua gambar di src/assets/icons. Menu yang gambarnya belum ada dilewati.
 const SEMUA_IKON = import.meta.glob("../assets/icons/*.{png,PNG,svg,SVG,webp,WEBP,jpg,JPG,jpeg,JPEG,gif,GIF,ico,ICO,avif,jfif}", {
@@ -27,9 +27,7 @@ console.log(
 // Nama file tanpa ekstensi, huruf kecil
 const namaFile = (k) => k.split("/").pop().replace(/\.[^.]+$/, "").toLowerCase();
 
-// Menerima satu nama atau daftar nama alternatif.
-// Dicari yang namanya persis sama dulu, lalu yang namanya mengandung kata itu
-// (misalnya "download-1" atau "icon download" tetap cocok dengan "download").
+
 const SUDAH_DIPERINGATKAN = new Set();
 
 function ikonDari(nama) {
@@ -52,15 +50,16 @@ function ikonDari(nama) {
   return null;
 }
 
-// Menu tiap peran. "halaman" dipakai sebagai kunci navigasi di App.jsx
-// dan sebagai kunci badge (angka merah). "ikon" = nama file gambar di src/assets/icons.
+
+const MENU_ARSIP = { halaman: "arsip", label: "Arsip Dokumen", ikon: ["arsip", "folder", "laporan", "download"] };
 const MENU_ADMIN = [
   { halaman: "dashboard", label: "Dashboard", ikon: ["dashboard"] },
-  { halaman: "nadyne", label: "Simulasi Nadyne", ikon: ["notifikasi", "notif"] }, // baru
+  { halaman: "nadyne", label: "Simulasi Nadyne", ikon: ["notifikasi", "notif"] },
   { halaman: "tambah", label: "Tambah Data", ikon: ["tambah", "tambah-data"] },
   { halaman: "layanan", label: "Data Pelayanan", ikon: ["layanan", "data", "data-pelayanan"], submenu: true },
   { halaman: "notifikasi", label: "Notifikasi", ikon: ["notifikasi", "notif", "notification"] },
-  { halaman: "laporan", label: "Laporan & Unduhan", ikon: ["laporan", "download", "unduh", "arsip", "report"], gambar: icDownload },
+  { halaman: "riwayat", label: "Riwayat Aktivitas", ikon: ["riwayat", "history"] },
+  MENU_ARSIP,
 ];
 
 const MENU_KATIM = [
@@ -68,12 +67,14 @@ const MENU_KATIM = [
   { halaman: "penugasan", label: "Penugasan", ikon: ["penugasan", "user"] },
   { halaman: "notifikasi", label: "Notifikasi", ikon: ["notifikasi", "notif", "notification"] },
   { halaman: "riwayat", label: "Riwayat Aktivitas", ikon: ["riwayat", "history"] },
+  MENU_ARSIP,
 ];
 
 const MENU_PIC = [
   { halaman: "dashboard", label: "Dashboard", ikon: ["dashboard"] },
   { halaman: "notifikasi", label: "Notifikasi", ikon: ["notifikasi", "notif", "notification"] },
   { halaman: "history", label: "Histori", ikon: ["history"] },
+  MENU_ARSIP,
 ];
 
 const MENU_PER_PERAN = {

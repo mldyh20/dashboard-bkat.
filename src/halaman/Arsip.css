@@ -1,0 +1,36 @@
+.ar h1 { margin: 0; color: #14294a; font-size: 22px; }
+.ar-sub { margin: 6px 0 18px; color: #7b899d; font-size: 13px; }
+.ar-kartu {
+  overflow-x: auto;
+  margin-bottom: 18px;
+  padding: 18px 22px;
+  background: #ffffff;
+  border: 1px solid #dce5f0;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(28, 55, 90, 0.06);
+}
+.ar-form { display: flex; flex-wrap: wrap; gap: 10px; }
+.ar-form input, .ar-form select, .ar-cari {
+  padding: 10px 12px;
+  border: 1px solid #c9d6e8;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+}
+.ar-form input { flex: 1 1 200px; }
+.ar-form button {
+  padding: 10px 18px;
+  color: #ffffff;
+  background: #2c62a3;
+  border: 0;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ar-cari { width: 100%; max-width: 320px; margin-bottom: 10px; }
+.ar-tabel { width: 100%; border-collapse: collapse; font-size: 13px; color: #26364b; }
+.ar-tabel th, .ar-tabel td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #e8eef6; }
+.ar-tabel th { color: #6b7a90; }
+.ar-tabel .ar-kosong { padding: 30px; text-align: center; color: #8a9bb0; }
+.ar-tabel a { margin-right: 12px; color: #2c62a3; font-weight: 600; }
+.ar-hapus { color: #c62828; background: none; border: 0; cursor: pointer; }

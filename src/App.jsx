@@ -9,6 +9,8 @@ import NotifikasiAdmin from "./halaman/NotifikasiAdmin.jsx";
 import NotifikasiKatim from "./halaman/NotifikasiKatim.jsx";
 import NotifikasiPic from "./halaman/NotifikasiPic.jsx";
 import SimulasiNadyne from "./halaman/SimulasiNadyne.jsx";
+import Riwayat from "./halaman/Riwayat.jsx";
+import Arsip from "./halaman/Arsip.jsx";
 import Masuk from "./Login.jsx";
 import { PeranContext } from "./PeranContext.js";
 import { usePermintaan } from "./penyimpananLokal.js";
@@ -31,6 +33,8 @@ const JUDUL = {
   notifikasi: "Notifikasi",
   riwayat: "Riwayat Aktivitas",
   penugasan: "Penugasan",
+  history: "Histori",
+  arsip: "Arsip Dokumen",
 };
 
 const samaNama = (a, b) =>
@@ -117,6 +121,10 @@ export default function App() {
     isi = dalamLayout(<NotifikasiKatim onNavigate={navigate} />);
   } else if (page === "nadyne" && adaAdmin) {
     isi = dalamLayout(<SimulasiNadyne />);
+  } else if (page === "riwayat" || page === "history") {
+    isi = dalamLayout(<Riwayat akun={akun} />);
+  } else if (page === "arsip") {
+    isi = dalamLayout(<Arsip akun={akun} />);
   } else if (page === "tambah") {
     isi = <Tambahdata onNavigate={navigate} />;
   } else if (page === "layanan") {
